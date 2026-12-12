@@ -69,3 +69,22 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 - Contact block still uses placeholder links on 18 other pages (home, work, projects 2–8). To be replaced together in one commit.
 - Remaining Round 2 pages: projects 2–8, the work page, and the home page.
 - GitHub Pages: enabled by the owner. Live-site check not verified from this session (blocked by proxy).
+
+### Round 2, batch 2: Dreaddit team project and home page
+
+**Request:** Add the Dreaddit stress-detection project as the third analysis project, and feature HGT, campus-premium and Dreaddit on the home page.
+
+**What I did**
+- Dreaddit page (`work/project-2.html`): team project, four members. Teammates' names are not listed. It states that the project was a team effort and marks my three parts: community stress-rate comparison and EDA, integrating the team's parts into the final deck, and the business case for supporting human review. Problem, data, approach, findings and takeaway are placeholders until the deck and charts are provided.
+- Home page: featured cards now show HGT (links to its page), campus-premium (links to its GitHub repository until its own page exists) and Dreaddit (links to its page). The essay card was removed from the home grid; it still appears on the work page.
+- Added a `.todo-figure` style for chart placeholders.
+
+**What I checked**
+- Home and Dreaddit pages at 375px and 1280px: no horizontal scrolling, no text under 14px, every image has alt text.
+
+**Still open**
+- Dreaddit numbers, charts and approach text. Waiting for the deck and key charts.
+- Confirm the sentence that the classifier and modelling were done by the team as a whole.
+- Confirm the business takeaway wording.
+- Home positioning line: two or three options to choose from.
+- campus-premium page: the home card links to the repository for now.
