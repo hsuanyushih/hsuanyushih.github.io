@@ -47,7 +47,7 @@
           <p>Each video&rsquo;s title and description are read by an LLM, which identifies real-world brand names. Only Traditional Chinese videos that mention at least one brand are kept. The result is a labelled dataset linking channels, videos and brands.</p>
 
           <h2>The method</h2>
-          <p>The labelled data is turned into a heterogeneous graph with three kinds of node: channels, videos and brands. The edges record which channel uploaded which video, which video mentions which brand, which channel uses a brand, and which channel has already collaborated with a brand. Brands with similar industries or audiences are also linked to each other.</p>
+          <p>The labelled data is turned into a heterogeneous graph with three kinds of node: channels, videos and brands. The edges record which channel uploaded which video, which video mentions which brand, which channel uses a brand, and which channel has already collaborated with a brand. Brands whose features are very similar are also linked to each other.</p>
           <ul>
             <li><strong>Channel features</strong> encode the channel&rsquo;s topics at two levels: a fine-grained topic and a broader topic group.</li>
             <li><strong>Brand features</strong> combine a one-hot industry code (11 industries, such as home and living, food and beverage, tech and 3C, beauty and fashion, and entertainment) with behaviour statistics from the videos that mention the brand.</li>
