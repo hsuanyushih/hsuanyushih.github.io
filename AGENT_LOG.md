@@ -44,3 +44,28 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 - Replace placeholders with real content (positioning line, About text, 8 projects, contact email and LinkedIn).
 - Decide the third analysis/business project (see Round 0 note).
 - Test on a real phone.
+
+## Round 2 (partial): HGT thesis page and About page — branch `content-v1`
+
+**Request:** Replace placeholders with real content, starting with the HGT thesis page (Project A) and the About page.
+
+**What I did**
+- About page: real introduction, MBA and BBA background, Gies MSBA study dates, and contact links. "Outside of work" is a marked placeholder until you send interests.
+- HGT thesis page (`work/project-1.html`): written from the repository's five notebooks. Covers the problem, data collection, LLM brand extraction, the graph, features, training and recommendation. Results and "what I would do next" are marked placeholders.
+- Added a `.todo` style so placeholder text is visible.
+
+**What I checked**
+- Screenshots of all five page types (home, work, about, project 1 and 2) at 375px and 1280px. No horizontal scrolling and no text under 14px.
+- Every image has alt text.
+- Relative links and asset paths resolve.
+
+**Problems found and fixed**
+- The About lead said "I work where…", which overstated my role. Changed to "I am interested in where…".
+- The HGT page first said brands were linked by industry or audience. The notebook links them by feature similarity, so I corrected it.
+
+**Still open**
+- HGT results: cross-validated AUC and AP, the baseline, the Samsung top-five example, and the next-steps paragraph. The notebooks save no results, so these numbers have to come from you.
+- About: interests section.
+- Contact block still uses placeholder links on 18 other place-holder pages (home, work, projects 2–8). To be replaced together in one commit.
+- Remaining Round 2 pages: projects 2–8, the work page, and the home page.
+- GitHub Pages: enabled by the owner. Live-site check not verified from this session (blocked by proxy).
