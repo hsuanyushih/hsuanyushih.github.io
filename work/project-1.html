@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Data project one — Hsuan-Yu Shih</title>
-  <meta name="description" content="One-line summary of what the analysis found or built.">
+  <title>YouTube brand–creator collaboration recommendation — Hsuan-Yu Shih</title>
+  <meta name="description" content="MBA thesis: recommending YouTube channels for brand collaborations with a Heterogeneous Graph Transformer built from scraped video data and LLM-extracted brand mentions.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -27,43 +27,48 @@
     <article>
       <header class="page-intro wrap">
         <a class="back-link" href="../work.html">Back to all work</a>
-        <h1>Data project one</h1>
-        <p class="lead">One-line summary of what the analysis found or built.</p>
+        <h1>YouTube brand–creator collaboration recommendation</h1>
+        <p class="lead">A graph neural network that ranks YouTube channels as likely partners for a brand, built from scraped video data and brand mentions extracted with an LLM.</p>
         <dl class="project-meta">
           <div><dt>Category</dt><dd>Data</dd></div>
           <div><dt>Year</dt><dd>2026</dd></div>
-          <div><dt>Role</dt><dd>Placeholder role</dd></div>
-          <div><dt>Tools</dt><dd>Placeholder tools</dd></div>
+          <div><dt>Role</dt><dd>Author of the MBA thesis, National Taipei University</dd></div>
+          <div><dt>Tools</dt><dd>Python, PyTorch Geometric, OpenAI API, YouTube Data API, Jupyter</dd></div>
         </dl>
       </header>
 
       <div class="wrap">
-        <figure class="project-hero">
-          <div class="card__media"><img src="../assets/img/placeholder-1.svg" alt="Placeholder for the main project image" width="1200" height="900"></div>
-          <figcaption>Caption for the main image.</figcaption>
-        </figure>
-
         <div class="prose">
           <h2>The problem</h2>
-          <p>Placeholder: what question or need started this project, and why it mattered. Two or three sentences a reader can follow without having taken the course.</p>
+          <p>Brands that want to work with creators on YouTube usually find partners by hand, through search, agencies or intuition. A recommendation model could rank channels that are a good fit, using the links that already exist between channels, videos and brands. This project asks whether a graph model can do that for Traditional Chinese YouTube channels.</p>
 
-          <h2>What I did</h2>
+          <h2>The data</h2>
+          <p>The pipeline starts from a set of seed videos found with the YouTube Data API. A breadth-first search then follows related videos and channels, and the script saves the raw video and channel metadata for each one.</p>
+          <p>Each video&rsquo;s title and description are read by an LLM, which identifies real-world brand names. Only Traditional Chinese videos that mention at least one brand are kept. The result is a labelled dataset linking channels, videos and brands.</p>
+
+          <h2>The method</h2>
+          <p>The labelled data is turned into a heterogeneous graph with three kinds of node: channels, videos and brands. The edges record which channel uploaded which video, which video mentions which brand, which channel uses a brand, and which channel has already collaborated with a brand. Brands with similar industries or audiences are also linked to each other.</p>
           <ul>
-            <li>Placeholder for a concrete contribution</li>
-            <li>Placeholder for a second contribution</li>
-            <li>Placeholder for a third contribution</li>
+            <li><strong>Channel features</strong> encode the channel&rsquo;s topics at two levels: a fine-grained topic and a broader topic group.</li>
+            <li><strong>Brand features</strong> combine a one-hot industry code (11 industries, such as home and living, food and beverage, tech and 3C, beauty and fashion, and entertainment) with behaviour statistics from the videos that mention the brand.</li>
+            <li><strong>Cleaning:</strong> columns that are constant, almost never used, or nearly the same for every node are removed. The remaining features are standardised.</li>
+            <li><strong>Model:</strong> a Heterogeneous Graph Transformer encodes every node type, and a link-prediction head scores channel&ndash;brand pairs. An extra contrastive loss pulls together brands from the same industry.</li>
           </ul>
 
-          <h2>Process</h2>
-          <p>Placeholder: the steps taken, the choices made along the way, and what changed after testing or feedback.</p>
+          <h2>Training and evaluation</h2>
+          <p>Existing channel&ndash;brand collaborations are split into training, validation and test sets. Negative examples are sampled from pairs with no recorded collaboration. The model is trained with five-fold cross-validation. Each fold stops early when validation AUC stops improving, and a check on validation loss prevents late overfitting. The best checkpoint from each fold is kept.</p>
 
-          <figure class="project-figure">
-            <div class="card__media"><img src="../assets/img/placeholder-2.svg" alt="Placeholder for a process image or chart" width="1200" height="900" loading="lazy"></div>
-            <figcaption>Caption explaining what this chart or image shows.</figcaption>
-          </figure>
+          <h2>Recommendations</h2>
+          <p>To recommend partners for a brand, the five fold models each score every channel, and the scores are averaged. Channels that already work with the brand are excluded, and a popularity adjustment is applied to the final score. The notebook includes an example of the top five channels for Samsung.</p>
 
-          <h2>Outcome</h2>
-          <p>Placeholder: the result, what it shows, and a link to the live project, repository or full write-up.</p>
+          <h2>Results</h2>
+          <p class="todo">[Results to add: cross-validated AUC and average precision, the baseline it was compared with, and the Samsung top-five table. Numbers are not yet provided.]</p>
+
+          <h2>What I would do next</h2>
+          <p class="todo">[Placeholder: limits of the data and the next step I would take. To be written with you.]</p>
+
+          <h2>Source</h2>
+          <p>The code for every step is in the public repository, one notebook per stage: <a href="https://github.com/hsuanyushih/Youtube-Brand-Channel-Recommendation-via-HGT" rel="noopener">Youtube-Brand-Channel-Recommendation-via-HGT on GitHub</a>. The thesis itself is not yet public.</p>
         </div>
 
         <nav class="next-project" aria-label="Next project">
@@ -75,10 +80,10 @@
 
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap">
-        <h2 id="contact-title" class="contact__line">Placeholder line inviting people to get in touch.</h2>
+        <h2 id="contact-title" class="contact__line">Get in touch.</h2>
         <ul class="contact__links">
-          <li><a href="mailto:name@example.com">name@example.com</a></li>
-          <li><a href="https://www.linkedin.com/" rel="noopener">LinkedIn</a></li>
+          <li><a href="mailto:hsuanyu5@illinois.edu">hsuanyu5@illinois.edu</a></li>
+          <li><a href="https://www.linkedin.com/in/hsuanyu-sabrina-shih/" rel="noopener">LinkedIn</a></li>
           <li><a href="https://github.com/hsuanyushih" rel="noopener">GitHub</a></li>
         </ul>
       </div>
