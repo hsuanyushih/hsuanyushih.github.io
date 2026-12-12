@@ -62,7 +62,7 @@
           <p>The final HGT reaches a mean test AUC of 0.8856 (±0.0149) and a mean AP of 0.7834 (±0.0200) across the five folds.</p>
 
           <figure class="chart">
-            <figcaption>Test AUC by model, mean across folds where the model was cross-validated</figcaption>
+            <figcaption>Test AUC and AP by model, from thesis Chapter 4</figcaption>
             <table class="chart__table">
               <thead><tr><th scope="col">Model</th><th scope="col">AUC</th><th scope="col">AP</th></tr></thead>
               <tbody>
@@ -80,7 +80,7 @@
               <div class="bars__row"><span>XGBoost</span><span class="bars__track"><span class="bars__bar bars__bar--a" style="width:86.7%"></span></span></div>
               <div class="bars__row"><span>HGT (this thesis)</span><span class="bars__track"><span class="bars__bar bars__bar--b" style="width:88.6%"></span></span></div>
             </div>
-            <p class="chart__key">Bars start at zero, so the difference between the top models looks small on purpose.</p>
+            <p class="chart__key">Bars start at zero.</p>
           </figure>
 
           <p>HGT has the highest AUC. XGBoost and Random Forest have higher AP, so HGT is not best on every metric. The baselines were run on a different split from the HGT experiments, so AUC is the most comparable number here.</p>

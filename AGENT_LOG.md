@@ -106,7 +106,7 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 **Still open**
 - Confirm the sentence that the classifier and modelling were the team's work.
 - Home positioning line (options sent earlier).
-- Project D essay and the DSRS summary.
+- Project D essay: slot 8 (Business essay) is a placeholder until the LinkedIn text is provided.
 - campus-premium page.
 
 ### Round 2, batch 4: home line, campus-premium page, contact block
