@@ -108,3 +108,25 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 - Home positioning line (options sent earlier).
 - Project D essay and the DSRS summary.
 - campus-premium page.
+
+### Round 2, batch 4: home line, campus-premium page, contact block
+
+**Request:** Use option 2 as the home positioning line; write a standalone campus-premium page and link the home card to it; put the same contact block on every page.
+
+**What I did**
+- Home hero line: option 2. The supporting line is a short factual sentence (MS at Gies, after an MBA at NTPU).
+- Campus-premium page (`work/project-3.html`): question, data, what the site does, a campus-median table, how it was checked, limits and sources. It links to the live site and the repository. Home and work cards now point to this page.
+- Contact block on every page: email, LinkedIn and GitHub as given.
+
+**Numbers on the campus-premium page**
+- Recounted from `data/college_town_home_sales.csv` in the campus-premium repo: 35,442 rows; 35,371 valid sales ($10,000 to $5,000,000); 11 universities; 18 cities.
+- Campus medians of valid sales: Davis $889,000 (941 sales); UNC Chapel Hill $725,000 (3,002); UVA $613,000 (2,759); UIUC $245,000 (3,663). Labelled as campus-wide medians, not controlled for size, type or distance.
+
+**What I checked**
+- 375px and 1280px on index, work, about, projects 1 to 4: no horizontal scrolling, no text under 14px, every image has alt text.
+
+**Still open**
+- HGT page: still has placeholder results. The HGT numbers have not been sent.
+- Work page lead line is still a placeholder.
+- Essay (Project D): its placeholder slot was reused for campus-premium. The essay needs a new slot.
+- Live site for campus-premium is cited from its README and has not been checked from here.
