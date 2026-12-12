@@ -88,3 +88,23 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 - Confirm the business takeaway wording.
 - Home positioning line: two or three options to choose from.
 - campus-premium page: the home card links to the repository for now.
+
+### Round 2, batch 3: Dreaddit results
+
+**Request:** Replace the Dreaddit placeholders with the results, limits and sources from the team's executive summary. Paraphrase; do not commit the report.
+
+**What I did**
+- Wrote problem, data, approach, findings, business takeaway, limitations and sources on `work/project-2.html`, paraphrased from the summary. The report PDF is not in the repo.
+- Two charts drawn from the summary's numbers: Model A vs. Model B on the test set, and stressed segments caught per 1,000 reviewed (Model B vs. random). Each chart has a table with the same values, and the bars are hidden from screen readers.
+- Stated plainly that Model B's advantage is not statistically significant (McNemar p = 0.25).
+- Added limitations: the half-stressed dataset, labels describing text rather than people, and descriptive rather than causal word patterns.
+
+**What I checked**
+- Checked the arithmetic: 547 flagged of 1,000 is about 45% fewer segments read; 414 of 516 is about 80%; 282 of 516 is about 55% at random.
+- 375px and 1280px: no horizontal scrolling and no text under 14px. Fixed a chart row that wrapped onto two lines.
+
+**Still open**
+- Confirm the sentence that the classifier and modelling were the team's work.
+- Home positioning line (options sent earlier).
+- Project D essay and the DSRS summary.
+- campus-premium page.
