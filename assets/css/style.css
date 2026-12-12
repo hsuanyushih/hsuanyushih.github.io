@@ -399,3 +399,4 @@ main { display: block; }
 .swatch--a { background: #9AA7BD; }
 .swatch--b { background: var(--accent); }
 .sources li { font-size: var(--step-0); }
+.bars__row--pair { grid-template-columns: minmax(6.5rem, 9rem) 1fr 1fr; }
