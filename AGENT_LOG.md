@@ -130,3 +130,25 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 - Work page lead line is still a placeholder.
 - Essay (Project D): its placeholder slot was reused for campus-premium. The essay needs a new slot.
 - Live site for campus-premium is cited from its README and has not been checked from here.
+
+### Round 2, batch 5: HGT thesis results, method, About wording, project chain, essay slot
+
+**Request:** Use the thesis Chapter 4 numbers; make the HGT method follow the thesis; fix the Next-project chain; reword the About "Before that" paragraph; keep the DSRS summary off the site; give the Project D essay its own slot.
+
+**What I did**
+- HGT page: dataset counts, the six edge types, the 80/10/10 transductive split with 1:1 negatives, final five-fold results (AUC 0.8856 ± 0.0149, AP 0.7834 ± 0.0200), the baseline table and a bar chart of AUC, the ablation, and the Samsung top five. Stated that HGT has the highest AUC but XGBoost and Random Forest have higher AP, and that the baselines used a different split. Removed the brand-to-brand sentence and the popularity adjustment, which are not in the thesis.
+- About page: the NSTC and NTPU assistant roles (September 2024 to June 2026) are described as during the MBA.
+- Next-project links now run 1 → 2 → … → 8 → 1, and each label matches the target page's current title.
+- Essay: the "Learning note" slot became the Business essay (Writing). The page is a placeholder until the LinkedIn text is provided.
+- DSRS: not on the site or in the log. `project-5` is a neutral placeholder.
+
+**What I checked**
+- Chain and labels checked by parsing every page's Next-project link.
+- Overflow, font size and alt text checked at 375px and 1280px on every page.
+
+**Still open**
+- Confirm the HGT "What I would do next" text, which is still a placeholder.
+- The essay text.
+- Work-page lead line placeholder.
+- Campus-premium live link not checked from here.
+- Home positioning line, supporting line.
