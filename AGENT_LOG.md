@@ -66,6 +66,6 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 **Still open**
 - HGT results: cross-validated AUC and AP, the baseline, the Samsung top-five example, and the next-steps paragraph. The notebooks save no results, so these numbers have to come from you.
 - About: interests section.
-- Contact block still uses placeholder links on 18 other place-holder pages (home, work, projects 2–8). To be replaced together in one commit.
+- Contact block still uses placeholder links on 18 other pages (home, work, projects 2–8). To be replaced together in one commit.
 - Remaining Round 2 pages: projects 2–8, the work page, and the home page.
 - GitHub Pages: enabled by the owner. Live-site check not verified from this session (blocked by proxy).
