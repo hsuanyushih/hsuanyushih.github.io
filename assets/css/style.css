@@ -486,11 +486,12 @@ main { display: block; }
   .cover-nav .nav__name { order: -1; flex-basis: 100%; text-align: center; }
   .cover-nav .nav__links { gap: 1.1rem; }
   .cover .hero__line { max-width: 15ch; }
-  :root { --overhang: 15rem; }
-  .cover-works__pair { gap: 0.75rem; }
-  .fig__img { height: 250px; }
-  .fig--wide .fig__img { height: auto; aspect-ratio: 9 / 10; }
-  .fig__title { font-size: 1.05rem; }
+  /* One column: only the first image straddles the cover edge (--overhang is set so the edge falls within it). */
+  :root { --overhang: 40.5rem; }
+  .cover-works__pair { grid-template-columns: 1fr; gap: var(--space-l); }
+  .fig__img { height: auto; aspect-ratio: 750 / 670; }
+  .fig--wide .fig__img { height: auto; aspect-ratio: auto; }
+  .fig__title { font-size: 1.15rem; }
 }
 @media (min-width: 641px) {
   .cover .hero__line { max-width: 24ch; }
