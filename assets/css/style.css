@@ -400,3 +400,28 @@ main { display: block; }
 .swatch--b { background: var(--accent); }
 .sources li { font-size: var(--step-0); }
 .bars__row--pair { grid-template-columns: minmax(6.5rem, 9rem) 1fr 1fr; }
+
+/* Home cover: photo behind the nav and headline, with a dark overlay for contrast */
+.cover {
+  position: relative;
+  isolation: isolate;
+  color: #fff;
+  background: #5d7896 url("../img/cover.jpg") 72% 62% / cover no-repeat;
+}
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* Heavier on the left, where the text sits. Lightest worst-case contrast
+     behind text measured 4.65:1 at 375px and 5.39:1 at 1280px (WCAG AA is 4.5:1). */
+  background: linear-gradient(to right, rgba(20, 30, 50, 0.72), rgba(20, 30, 50, 0.6));
+}
+.cover .site-header { border-bottom-color: rgba(255, 255, 255, 0.3); }
+.cover .nav__name,
+.cover .nav__links a { color: #fff; }
+.cover .nav__links a[aria-current="page"] { text-decoration-color: #fff; }
+.cover .hero__sub { color: #fff; }
+@media (max-width: 640px) {
+  .cover { background-position: 60% 40%; }
+}
