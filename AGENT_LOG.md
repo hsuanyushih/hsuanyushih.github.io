@@ -152,3 +152,74 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 - Work-page lead line placeholder.
 - Campus-premium live link not checked from here.
 - Home positioning line, supporting line.
+
+### Round 3: home cover photo
+
+**Request:** Use the attached photo as the home cover (`assets/img/cover.jpg`, under 300 KB), with a dark overlay that keeps white headline and nav text at WCAG AA.
+
+**What I did**
+- Saved the photo as `assets/img/cover.jpg` (676×1200, 133 KB).
+- Wrapped the home header and hero in a `.cover` block so the photo sits behind the nav and headline.
+- Overlay: a left-to-right gradient, 0.72 on the left to 0.6 on the right. The starting point of 0.3 failed contrast.
+- Desktop crop: 72% 62%. Phone crop: 60% 40%, which keeps the light spots on the right.
+- The photo has no visible credit, so no credit line is in the footer.
+
+**What I checked**
+- Contrast against the brightest pixel behind each text box (nav, headline, supporting line), with the text hidden: 4.65:1 minimum at 375px, 5.39:1 at 1280px. WCAG AA for normal text is 4.5:1.
+- Screenshots at 375px and 1280px.
+
+**Still open**
+- The overlay makes the blue look darker than the original photo. The gradient can be lightened if AA is relaxed for large text only.
+- Photo credit, if you have one.
+
+### Round 3 revision: lighter cover, full cover design, featured work
+
+**Request:** Lighten the cover so it reads light and airy; keep headline and small text readable; finish the cover design (nav, button, featured images); log the result; hold the merge.
+
+**Contrast method and results**
+- Method: the background behind each text block was captured with the text hidden, and the 95th-percentile luminance of that area was taken. The text shadows are included. White text was measured against it, using WCAG 2.x contrast.
+- Headline (large text, needs 3:1): 5.5:1 at 375px and 4.7:1 at 1280px.
+- Small text (needs 4.5:1, with soft text-shadows): subline 4.8:1 at 375px and 5.0:1 at 1280px; nav 6.6 to 9.7:1; button 7.6 to 8.6:1.
+- Overlay: 0.4 uniform on desktop, 0.46 on phones. The phone value is above the 0.25–0.4 range you gave, because at 0.4 the subline measured 4.2:1 at 375px. The top band behind the nav is 0.6 fading to 0 over 9rem.
+- Shadows: subline 0 1px 22px at 0.75 plus a 6px halo; nav 0 1px 18px at 0.7; button 0 1px 18px at 0.7 over a 0.36 dark fill.
+
+**What changed**
+- Headline: Cormorant Garamond at weight 300, 24ch on desktop (3 lines at 1280px), same size on phones.
+- Nav: name centred; Work and About on the left; email and LinkedIn line icons (inline SVG, labelled) and Contact on the right; a white hairline below. On phones, the name is on row 1 and the links and icons on row 2.
+- Button: outlined white "See my work" to work.html. On desktop it sits beside the subline, because the headline is too wide for the button to fit beside its last line without overlapping; on phones it sits below the subline.
+- Featured work: the HGT thesis and campus premium images sit side by side, straddling the cover's bottom edge. Titles and one-line descriptions are dark text below. The Dreaddit project is one wide card below.
+- Images: each featured image has a wide version (desktop) and a tall version (phones), chosen with `<picture>`. The HGT and Dreaddit images are rendered from the thesis and team-summary numbers already on their project pages. The campus-premium images are screenshots of the local copy of its published site, since its live URL could not be opened from this session.
+
+**Checks**
+- Screenshots at 375px and 1280px.
+- No horizontal scroll; no text under 14px in the HTML; every image has alt text; internal links resolve.
+- Fixed in this round: the first HGT chart was cropped to its bars on phones, and the headline ran to four lines on desktop. Both are fixed.
+
+**Still open**
+- Photo credit: held until you confirm whether the photo is yours, or give the credit.
+- The campus-premium images are from a local copy, not from the live site. Please check they match the live site.
+- The Dreaddit wide image keeps its own internal margin, so its left edge sits slightly right of the page's text column.
+- Merge held for your review.
+
+### Round 3 revision 2: phone stacking, Dreaddit wording, image alignment
+
+**Request:** On phones, stack the two featured projects in one column, with only the first straddling the cover edge; fix "per 1,000 reviewed" to "per 1,000 segments" everywhere; remove the internal left margin of the Dreaddit wide image. Merge only after everything passes.
+
+**What I did**
+- Phones (under 640px): the two featured projects stack in one column. The cover edge falls about 60% of the way down the first image, and the second card is entirely below it. Phone images are rendered at phone width, so chart labels are about 14px on screen. The campus-premium phone image is a 2x screenshot of its own mobile layout.
+- Dreaddit wording: the chart title inside the image and the project page's figure caption now read "per 1,000 segments". The 547 flagged segments are still stated as flagged, not reviewed.
+- Dreaddit wide image: re-rendered without internal margins, so its left edge lines up with the text column on desktop and phones.
+- Removed three unused tall image versions.
+
+**What I checked**
+- Screenshots at 375px and 1280px: no horizontal scroll, no text under 14px in the HTML, every image has alt text, internal links resolve.
+- Measured the phone geometry: the first image spans 734–1030px, the cover edge sits at 914px, and the wide card starts at 914px with its image at 1602px, below both captions.
+
+**Not merged**
+- The photo credit is still unconfirmed. The merge was held until it is, as requested earlier.
+
+**Still open**
+- Photo credit (see above).
+- Check the campus-premium images against the live site.
+
+**Photo credit:** the owner confirmed the cover photo is their own. No credit line is needed.

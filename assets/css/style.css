@@ -5,6 +5,7 @@
 
 /* ---------- Tokens ---------- */
 :root {
+  --overhang: 13rem;
   --bg: #FAFAF8;          /* page background, near white */
   --surface: #F0EFEB;     /* image placeholders, quiet blocks */
   --text: #222222;        /* body text, dark grey (not pure black) */
@@ -400,3 +401,100 @@ main { display: block; }
 .swatch--b { background: var(--accent); }
 .sources li { font-size: var(--step-0); }
 .bars__row--pair { grid-template-columns: minmax(6.5rem, 9rem) 1fr 1fr; }
+
+/* Home cover: photo behind the nav, headline and the first two featured images.
+   The cover ends partway down the images; the rest of each image and its caption
+   sit on the page background. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cover {
+  position: relative;
+  isolation: isolate;
+  display: flow-root;
+  color: #fff;
+  background: #5d7896 url("../img/cover.jpg") 72% 62% / cover no-repeat;
+}
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  /* Measured 95th-percentile contrast with white text: headline 4.7:1 or better,
+     small text 4.9:1 or better, with the soft text-shadows below (WCAG AA). */
+  background: rgba(20, 30, 50, 0.4);
+}
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 9rem;
+  z-index: -1;
+  background: linear-gradient(to bottom, rgba(15, 25, 45, 0.6), rgba(15, 25, 45, 0));
+}
+.cover-nav { border-bottom: 1px solid rgba(255, 255, 255, 0.6); }
+.cover .nav__name,
+.cover .nav__links a { color: #fff; text-shadow: 0 1px 18px rgba(15, 25, 45, 0.7); }
+.cover .nav__links a[aria-current="page"] { text-decoration-color: #fff; }
+.cover-nav .nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 0; padding-block: 1.25rem; }
+.cover-nav .nav__links { display: flex; align-items: center; gap: 1.5rem; }
+.cover-nav .nav__links--left { justify-self: start; }
+.cover-nav .nav__links--right { justify-self: end; }
+.cover-nav .nav__name { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 400; text-decoration: none; }
+.icon-link { display: inline-flex; padding: 0.2rem; }
+.icon { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 8px rgba(15, 25, 45, 0.45)); }
+.cover .icon-link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.hero { padding-top: clamp(2.5rem, 1.5rem + 5vw, 6rem); padding-bottom: clamp(3rem, 2rem + 4vw, 5.5rem); }
+.hero__row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-m) var(--space-l); }
+.hero__text { min-width: 0; }
+.cover .hero__line { font-weight: 300; color: #fff; text-shadow: 0 1px 24px rgba(15, 25, 45, 0.25); max-width: 15ch; }
+.cover .hero__sub { color: #fff; text-shadow: 0 1px 22px rgba(15, 25, 45, 0.75), 0 0 6px rgba(15, 25, 45, 0.35); }
+.button-outline {
+  display: inline-block;
+  border: 1px solid #fff;
+  color: #fff;
+  padding: 0.85rem 1.6rem;
+  font-size: var(--step-0);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  text-shadow: 0 1px 18px rgba(15, 25, 45, 0.7);
+  white-space: nowrap;
+  background: rgba(15, 25, 45, 0.36);
+}
+.button-outline:hover { background: rgba(15, 25, 45, 0.5); }
+.button-outline:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* Featured images that straddle the cover's bottom edge */
+.cover-works { margin-bottom: calc(var(--overhang) * -1); }
+.cover-works__pair { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 0.5rem + 2vw, 2rem); }
+.fig { margin: 0; }
+.fig__img { display: block; overflow: hidden; height: 340px; background: var(--surface); }
+.fig__img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.fig--wide .fig__img { height: auto; aspect-ratio: 1600 / 331; }
+.fig--wide .fig__img img { height: auto; }
+.fig__title { font-family: var(--font-serif); font-weight: 400; font-size: var(--step-1); line-height: 1.2; margin: var(--space-s) 0 0.25rem; }
+.fig__title a { color: var(--text); text-decoration: none; }
+.fig__title a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.fig__desc { margin: 0; color: var(--text); font-size: var(--step--1); }
+.featured-wide { padding-top: calc(var(--overhang) + var(--space-l)); padding-bottom: var(--space-xl); }
+.featured-wide__more { margin: var(--space-s) 0 0; }
+
+@media (max-width: 640px) {
+  .cover { background-position: 60% 40%; }
+  /* Phones: the subline runs the full width over more bright spots, so the overlay is slightly stronger here. */
+  .cover::before { background: rgba(20, 30, 50, 0.46); }
+  .cover-nav .nav { display: flex; flex-wrap: wrap; justify-content: space-between; row-gap: 0.75rem; padding-block: 0.9rem; }
+  .cover-nav .nav__name { order: -1; flex-basis: 100%; text-align: center; }
+  .cover-nav .nav__links { gap: 1.1rem; }
+  .cover .hero__line { max-width: 15ch; }
+  /* One column: only the first image straddles the cover edge (--overhang is set so the edge falls within it). */
+  :root { --overhang: 40.5rem; }
+  .cover-works__pair { grid-template-columns: 1fr; gap: var(--space-l); }
+  .fig__img { height: auto; aspect-ratio: 750 / 670; }
+  .fig--wide .fig__img { height: auto; aspect-ratio: auto; }
+  .fig__title { font-size: 1.15rem; }
+}
+@media (min-width: 641px) {
+  .cover .hero__line { max-width: 24ch; }
+  .hero__row { position: relative; display: block; }
+  .hero__row .button-outline { position: absolute; right: 0; bottom: 0.4rem; }
+}
