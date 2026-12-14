@@ -200,3 +200,24 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 - The campus-premium images are from a local copy, not from the live site. Please check they match the live site.
 - The Dreaddit wide image keeps its own internal margin, so its left edge sits slightly right of the page's text column.
 - Merge held for your review.
+
+### Round 3 revision 2: phone stacking, Dreaddit wording, image alignment
+
+**Request:** On phones, stack the two featured projects in one column, with only the first straddling the cover edge; fix "per 1,000 reviewed" to "per 1,000 segments" everywhere; remove the internal left margin of the Dreaddit wide image. Merge only after everything passes.
+
+**What I did**
+- Phones (under 640px): the two featured projects stack in one column. The cover edge falls about 60% of the way down the first image, and the second card is entirely below it. Phone images are rendered at phone width, so chart labels are about 14px on screen. The campus-premium phone image is a 2x screenshot of its own mobile layout.
+- Dreaddit wording: the chart title inside the image and the project page's figure caption now read "per 1,000 segments". The 547 flagged segments are still stated as flagged, not reviewed.
+- Dreaddit wide image: re-rendered without internal margins, so its left edge lines up with the text column on desktop and phones.
+- Removed three unused tall image versions.
+
+**What I checked**
+- Screenshots at 375px and 1280px: no horizontal scroll, no text under 14px in the HTML, every image has alt text, internal links resolve.
+- Measured the phone geometry: the first image spans 734–1030px, the cover edge sits at 914px, and the wide card starts at 914px with its image at 1602px, below both captions.
+
+**Not merged**
+- The photo credit is still unconfirmed. The merge was held until it is, as requested earlier.
+
+**Still open**
+- Photo credit (see above).
+- Check the campus-premium images against the live site.
