@@ -171,3 +171,32 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 **Still open**
 - The overlay makes the blue look darker than the original photo. The gradient can be lightened if AA is relaxed for large text only.
 - Photo credit, if you have one.
+
+### Round 3 revision: lighter cover, full cover design, featured work
+
+**Request:** Lighten the cover so it reads light and airy; keep headline and small text readable; finish the cover design (nav, button, featured images); log the result; hold the merge.
+
+**Contrast method and results**
+- Method: the background behind each text block was captured with the text hidden, and the 95th-percentile luminance of that area was taken. The text shadows are included. White text was measured against it, using WCAG 2.x contrast.
+- Headline (large text, needs 3:1): 5.5:1 at 375px and 4.7:1 at 1280px.
+- Small text (needs 4.5:1, with soft text-shadows): subline 4.8:1 at 375px and 5.0:1 at 1280px; nav 6.6 to 9.7:1; button 7.6 to 8.6:1.
+- Overlay: 0.4 uniform on desktop, 0.46 on phones. The phone value is above the 0.25–0.4 range you gave, because at 0.4 the subline measured 4.2:1 at 375px. The top band behind the nav is 0.6 fading to 0 over 9rem.
+- Shadows: subline 0 1px 22px at 0.75 plus a 6px halo; nav 0 1px 18px at 0.7; button 0 1px 18px at 0.7 over a 0.36 dark fill.
+
+**What changed**
+- Headline: Cormorant Garamond at weight 300, 24ch on desktop (3 lines at 1280px), same size on phones.
+- Nav: name centred; Work and About on the left; email and LinkedIn line icons (inline SVG, labelled) and Contact on the right; a white hairline below. On phones, the name is on row 1 and the links and icons on row 2.
+- Button: outlined white "See my work" to work.html. On desktop it sits beside the subline, because the headline is too wide for the button to fit beside its last line without overlapping; on phones it sits below the subline.
+- Featured work: the HGT thesis and campus premium images sit side by side, straddling the cover's bottom edge. Titles and one-line descriptions are dark text below. The Dreaddit project is one wide card below.
+- Images: each featured image has a wide version (desktop) and a tall version (phones), chosen with `<picture>`. The HGT and Dreaddit images are rendered from the thesis and team-summary numbers already on their project pages. The campus-premium images are screenshots of the local copy of its published site, since its live URL could not be opened from this session.
+
+**Checks**
+- Screenshots at 375px and 1280px.
+- No horizontal scroll; no text under 14px in the HTML; every image has alt text; internal links resolve.
+- Fixed in this round: the first HGT chart was cropped to its bars on phones, and the headline ran to four lines on desktop. Both are fixed.
+
+**Still open**
+- Photo credit: held until you confirm whether the photo is yours, or give the credit.
+- The campus-premium images are from a local copy, not from the live site. Please check they match the live site.
+- The Dreaddit wide image keeps its own internal margin, so its left edge sits slightly right of the page's text column.
+- Merge held for your review.
