@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Data project one — Hsuan-Yu Shih</title>
-  <meta name="description" content="One-line summary of what the analysis found or built.">
+  <title>YouTube brand–creator collaboration recommendation — Hsuan-Yu Shih</title>
+  <meta name="description" content="MBA thesis: recommending YouTube channels for brand collaborations with a Heterogeneous Graph Transformer. Method, results against baselines, and limits.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -27,58 +27,109 @@
     <article>
       <header class="page-intro wrap">
         <a class="back-link" href="../work.html">Back to all work</a>
-        <h1>Data project one</h1>
-        <p class="lead">One-line summary of what the analysis found or built.</p>
+        <h1>YouTube brand–creator collaboration recommendation</h1>
+        <p class="lead">A graph model that ranks YouTube channels as likely partners for a brand, built from scraped video data and brand mentions extracted with an LLM.</p>
         <dl class="project-meta">
           <div><dt>Category</dt><dd>Data</dd></div>
           <div><dt>Year</dt><dd>2026</dd></div>
-          <div><dt>Role</dt><dd>Placeholder role</dd></div>
-          <div><dt>Tools</dt><dd>Placeholder tools</dd></div>
+          <div><dt>Role</dt><dd>Author of the MBA thesis, National Taipei University</dd></div>
+          <div><dt>Tools</dt><dd>Python, PyTorch Geometric, OpenAI API, YouTube Data API, Jupyter</dd></div>
         </dl>
       </header>
 
       <div class="wrap">
-        <figure class="project-hero">
-          <div class="card__media"><img src="../assets/img/placeholder-1.svg" alt="Placeholder for the main project image" width="1200" height="900"></div>
-          <figcaption>Caption for the main image.</figcaption>
-        </figure>
-
         <div class="prose">
           <h2>The problem</h2>
-          <p>Placeholder: what question or need started this project, and why it mattered. Two or three sentences a reader can follow without having taken the course.</p>
+          <p>Brands that want to work with creators on YouTube usually find partners by hand, through search, agencies or intuition. A recommendation model could rank channels that fit a brand, using the links that already exist between channels, videos and brands. The thesis asks whether a graph model can do this for Traditional Chinese YouTube channels.</p>
 
-          <h2>What I did</h2>
+          <h2>The data</h2>
+          <p>Seed videos were found with the YouTube Data API, and a breadth-first search followed related videos and channels to collect video and channel metadata. An LLM read each video&rsquo;s title and description to identify real brand names. Only Traditional Chinese videos that mention at least one brand were kept.</p>
+          <p>The final graph has 2,505 channels, 10,928 videos and 2,367 brands, with 2,779 existing channel&ndash;brand collaborations to learn from.</p>
+
+          <h2>The method</h2>
+          <p>The labelled data becomes a heterogeneous graph with three node types: channels, videos and brands. It has six edge types: a channel uploads a video, a video is uploaded by a channel, a video mentions a brand, a channel uses a brand, a channel collaborates with a brand, and a channel partners with a brand. The model predicts the collaborate-with links.</p>
           <ul>
-            <li>Placeholder for a concrete contribution</li>
-            <li>Placeholder for a second contribution</li>
-            <li>Placeholder for a third contribution</li>
+            <li><strong>Channel features</strong> encode the channel&rsquo;s topics at two levels: a fine-grained topic and a broader topic group.</li>
+            <li><strong>Brand features</strong> combine a one-hot industry code (11 industries, such as home and living, food and beverage, tech and 3C, beauty and fashion, and entertainment) with behaviour statistics from the videos that mention the brand.</li>
+            <li><strong>Encoder:</strong> a Heterogeneous Graph Transformer encodes every node type, and a link-prediction head scores channel&ndash;brand pairs.</li>
+            <li><strong>Industry contrastive loss:</strong> an extra loss that pushes brands from different industries apart in the embedding space.</li>
           </ul>
 
-          <h2>Process</h2>
-          <p>Placeholder: the steps taken, the choices made along the way, and what changed after testing or feedback.</p>
+          <h2>Evaluation</h2>
+          <p>This is transductive link prediction. Existing collaborations are split 80/10/10 into training, validation and test edges. Each positive edge gets one negative example, sampled from channel&ndash;brand pairs with no recorded collaboration. The final model is evaluated with five-fold cross-validation on the test edges, and the metrics are AUC (how well positives are ranked above negatives) and AP (average precision).</p>
 
-          <figure class="project-figure">
-            <div class="card__media"><img src="../assets/img/placeholder-2.svg" alt="Placeholder for a process image or chart" width="1200" height="900" loading="lazy"></div>
-            <figcaption>Caption explaining what this chart or image shows.</figcaption>
+          <h2>Results</h2>
+          <p>The final HGT reaches a mean test AUC of 0.8856 (±0.0149) and a mean AP of 0.7834 (±0.0200) across the five folds.</p>
+
+          <figure class="chart">
+            <figcaption>Test AUC and AP by model, from thesis Chapter 4</figcaption>
+            <table class="chart__table">
+              <thead><tr><th scope="col">Model</th><th scope="col">AUC</th><th scope="col">AP</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Logistic Regression</th><td>0.756</td><td>0.725</td></tr>
+                <tr><th scope="row">Bipartite-GraphSAGE</th><td>0.780</td><td>0.661</td></tr>
+                <tr><th scope="row">Random Forest</th><td>0.852</td><td>0.868</td></tr>
+                <tr><th scope="row">XGBoost</th><td>0.867</td><td>0.884</td></tr>
+                <tr><th scope="row">HGT (this thesis)</th><td>0.886</td><td>0.783</td></tr>
+              </tbody>
+            </table>
+            <div class="bars" aria-hidden="true">
+              <div class="bars__row"><span>Logistic Regression</span><span class="bars__track"><span class="bars__bar bars__bar--a" style="width:75.6%"></span></span></div>
+              <div class="bars__row"><span>Bipartite-GraphSAGE</span><span class="bars__track"><span class="bars__bar bars__bar--a" style="width:78.0%"></span></span></div>
+              <div class="bars__row"><span>Random Forest</span><span class="bars__track"><span class="bars__bar bars__bar--a" style="width:85.2%"></span></span></div>
+              <div class="bars__row"><span>XGBoost</span><span class="bars__track"><span class="bars__bar bars__bar--a" style="width:86.7%"></span></span></div>
+              <div class="bars__row"><span>HGT (this thesis)</span><span class="bars__track"><span class="bars__bar bars__bar--b" style="width:88.6%"></span></span></div>
+            </div>
+            <p class="chart__key">Bars start at zero.</p>
           </figure>
 
-          <h2>Outcome</h2>
-          <p>Placeholder: the result, what it shows, and a link to the live project, repository or full write-up.</p>
+          <p>HGT has the highest AUC. XGBoost and Random Forest have higher AP, so HGT is not best on every metric. The baselines were run on a different split from the HGT experiments, so AUC is the most comparable number here.</p>
+
+          <h3>Ablation: hard negative sampling</h3>
+          <p>Removing hard negative sampling lowered the mean AUC from 0.8841 to 0.8615, and the mean AP from 0.7905 to 0.6695. That is the largest drop of any component the thesis tested.</p>
+
+          <h3>Example: Samsung</h3>
+          <p>The top five channels recommended for Samsung, with existing partners excluded:</p>
+          <figure class="chart">
+            <table class="chart__table">
+              <thead><tr><th scope="col">Rank</th><th scope="col">Channel</th><th scope="col">Score</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">1</th><td>Fumean Cats</td><td>0.8851</td></tr>
+                <tr><th scope="row">2</th><td>This Group of People (TGOP)</td><td>0.8533</td></tr>
+                <tr><th scope="row">3</th><td>Ray Du English</td><td>0.8517</td></tr>
+                <tr><th scope="row">4</th><td>HOOK</td><td>0.8464</td></tr>
+                <tr><th scope="row">5</th><td>Tesscube</td><td>0.8142</td></tr>
+              </tbody>
+            </table>
+          </figure>
+
+          <h2>Limits</h2>
+          <ul>
+            <li>The baselines use a different split, so the comparison is indicative rather than exact.</li>
+            <li>The model ranks likely partners; it does not measure how a collaboration would perform.</li>
+            <li>The data covers Traditional Chinese YouTube channels only.</li>
+          </ul>
+
+          <h2>What I would do next</h2>
+          <p class="todo">[Placeholder: the next step I would take. To be written with you.]</p>
+
+          <h2>Source</h2>
+          <p>The code for each stage is in the public repository, one notebook per stage: <a href="https://github.com/hsuanyushih/Youtube-Brand-Channel-Recommendation-via-HGT" rel="noopener">Youtube-Brand-Channel-Recommendation-via-HGT on GitHub</a>. The thesis itself is not yet public.</p>
         </div>
 
         <nav class="next-project" aria-label="Next project">
           <p class="muted">Next project</p>
-          <a href="project-2.html">Data project two</a>
+          <a href="project-2.html">Detecting stress in Reddit posts</a>
         </nav>
       </div>
     </article>
 
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap">
-        <h2 id="contact-title" class="contact__line">Placeholder line inviting people to get in touch.</h2>
+        <h2 id="contact-title" class="contact__line">Get in touch.</h2>
         <ul class="contact__links">
-          <li><a href="mailto:name@example.com">name@example.com</a></li>
-          <li><a href="https://www.linkedin.com/" rel="noopener">LinkedIn</a></li>
+          <li><a href="mailto:hsuanyu5@illinois.edu">hsuanyu5@illinois.edu</a></li>
+          <li><a href="https://www.linkedin.com/in/hsuanyu-sabrina-shih/" rel="noopener">LinkedIn</a></li>
           <li><a href="https://github.com/hsuanyushih" rel="noopener">GitHub</a></li>
         </ul>
       </div>

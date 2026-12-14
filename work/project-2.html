@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Data project two — Hsuan-Yu Shih</title>
-  <meta name="description" content="One-line summary of the question and the result.">
+  <title>Detecting stress in Reddit posts (team project) — Hsuan-Yu Shih</title>
+  <meta name="description" content="Team project for an MSBA course: a classifier for stress in Reddit posts that helps reviewers see the most relevant posts first. Results, limits and sources.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -27,58 +27,124 @@
     <article>
       <header class="page-intro wrap">
         <a class="back-link" href="../work.html">Back to all work</a>
-        <h1>Data project two</h1>
-        <p class="lead">One-line summary of the question and the result.</p>
+        <h1>Detecting stress in Reddit posts</h1>
+        <p class="lead">A team classifier that flags the Reddit posts most likely to show stress, so that limited human review time goes to them first. A person still makes the final call.</p>
         <dl class="project-meta">
           <div><dt>Category</dt><dd>Data</dd></div>
           <div><dt>Year</dt><dd>2026</dd></div>
-          <div><dt>Role</dt><dd>Placeholder role</dd></div>
-          <div><dt>Tools</dt><dd>Placeholder tools</dd></div>
+          <div><dt>Type</dt><dd>Team project, 4 members, MSBA course at Gies</dd></div>
+          <div><dt>My role</dt><dd>Community stress-rate comparison and EDA; integrating the team&rsquo;s parts into the final deck; business case</dd></div>
+          <div><dt>Tools</dt><dd>Wolfram Language</dd></div>
         </dl>
       </header>
 
       <div class="wrap">
-        <figure class="project-hero">
-          <div class="card__media"><img src="../assets/img/placeholder-2.svg" alt="Placeholder for the main project image" width="1200" height="900"></div>
-          <figcaption>Caption for the main image.</figcaption>
-        </figure>
-
         <div class="prose">
-          <h2>The problem</h2>
-          <p>Placeholder: what question or need started this project, and why it mattered. Two or three sentences a reader can follow without having taken the course.</p>
+          <p class="team-note">This was a team project by &ldquo;5 More Min.&rdquo; The sections below say which parts were mine.</p>
 
-          <h2>What I did</h2>
+          <h2>The problem</h2>
+          <p>Reddit relies heavily on human moderation. In 2019, volunteer moderators removed about 84 million pieces of content, and Reddit&rsquo;s admins removed about 53 million. User reports are a weak signal for stress: only 13.2% of about 794,000 reports led to action, and stressed posts usually break no rule. Reddit&rsquo;s FY2025 annual report lists dependence on volunteer moderators as a business risk.</p>
+          <p>The question we asked: can a post&rsquo;s text help find the stressed segments, so that limited review time goes where it is needed?</p>
+
+          <h2>The data</h2>
+          <p>We used Dreaddit (Turcan &amp; McKeown, 2019): 3,553 labelled text segments from 2,929 posts across 10 communities, collected in 2017 and 2018. About 52% of the segments are labelled stressed. We split them into 2,838 for training and 715 for testing.</p>
+
+          <h2>My role</h2>
           <ul>
-            <li>Placeholder for a concrete contribution</li>
-            <li>Placeholder for a second contribution</li>
-            <li>Placeholder for a third contribution</li>
+            <li><strong>Community stress-rate comparison and exploratory analysis.</strong> I compared stress rates across communities and looked at the language before modelling.</li>
+            <li><strong>Final deck.</strong> I brought the four members&rsquo; parts into one deck, so the argument runs from data to model to decision.</li>
+            <li><strong>Business case.</strong> I wrote the case for why a model like this should support human review rather than replace it.</li>
+          </ul>
+          <p>The classifier and the modelling were the team&rsquo;s work.</p>
+
+          <h2>Approach</h2>
+          <p>First we compared the language of stressed and non-stressed segments in four communities: anxiety, domestic violence, PTSD and relationships. Then we trained two logistic regression models on the training set:</p>
+          <ul>
+            <li><strong>Model A</strong> uses 8 features from LIWC, a standard word-category tool. It is easy to read.</li>
+            <li><strong>Model B</strong> uses the full text.</li>
           </ul>
 
-          <h2>Process</h2>
-          <p>Placeholder: the steps taken, the choices made along the way, and what changed after testing or feedback.</p>
+          <h2>Findings</h2>
+          <h3>What the language shows</h3>
+          <p>In all four communities, stressed segments use more first-person &ldquo;I&rdquo;, by 2.6 to 3.9 percentage points. Their emotional tone score is much lower, 18 against 50. They also use more anxiety words, such as afraid, tired, stomach and betrayed. Several words that stand out in the non-stressed segments come from survey or research posts, not from calmer users.</p>
 
-          <figure class="project-figure">
-            <div class="card__media"><img src="../assets/img/placeholder-3.svg" alt="Placeholder for a process image or chart" width="1200" height="900" loading="lazy"></div>
-            <figcaption>Caption explaining what this chart or image shows.</figcaption>
+          <h3>How the models did on 715 test segments</h3>
+          <p>Always predicting &ldquo;stress&rdquo; would score 51.6% accuracy. Model B was better than Model A on every metric, but the gap is not statistically significant (McNemar p = 0.25). We do not claim a real difference from this test alone.</p>
+
+          <figure class="chart">
+            <figcaption>Model A and Model B on the 715 test segments (percent)</figcaption>
+            <table class="chart__table">
+              <thead><tr><th scope="col">Metric</th><th scope="col">Model A</th><th scope="col">Model B</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Accuracy</th><td>74.3</td><td>76.5</td></tr>
+                <tr><th scope="row">Precision</th><td>73.2</td><td>75.7</td></tr>
+                <tr><th scope="row">Recall</th><td>79.1</td><td>80.2</td></tr>
+                <tr><th scope="row">F1</th><td>76.0</td><td>77.9</td></tr>
+              </tbody>
+            </table>
+            <div class="bars" aria-hidden="true">
+              <div class="bars__row bars__row--pair"><span>Accuracy</span><span class="bars__track"><span class="bars__bar bars__bar--a" style="width:74.3%"></span></span><span class="bars__track"><span class="bars__bar bars__bar--b" style="width:76.5%"></span></span></div>
+              <div class="bars__row bars__row--pair"><span>Precision</span><span class="bars__track"><span class="bars__bar bars__bar--a" style="width:73.2%"></span></span><span class="bars__track"><span class="bars__bar bars__bar--b" style="width:75.7%"></span></span></div>
+              <div class="bars__row bars__row--pair"><span>Recall</span><span class="bars__track"><span class="bars__bar bars__bar--a" style="width:79.1%"></span></span><span class="bars__track"><span class="bars__bar bars__bar--b" style="width:80.2%"></span></span></div>
+              <div class="bars__row bars__row--pair"><span>F1</span><span class="bars__track"><span class="bars__bar bars__bar--a" style="width:76.0%"></span></span><span class="bars__track"><span class="bars__bar bars__bar--b" style="width:77.9%"></span></span></div>
+            </div>
+            <p class="chart__key"><span class="swatch swatch--a"></span> Model A &nbsp; <span class="swatch swatch--b"></span> Model B</p>
           </figure>
 
-          <h2>Outcome</h2>
-          <p>Placeholder: the result, what it shows, and a link to the live project, repository or full write-up.</p>
+          <p>Model B matched or beat Model A in 6 of the 7 communities in the test. Relationships was the hardest. Each model caught only 65% of its stressed segments there, and 10 of the 34 stressed segments that both models missed came from that community.</p>
+
+          <h3>What the flags save in review time</h3>
+          <p>Per 1,000 segments, Model B flags 547 for review. That means reviewers read about 45% fewer segments. The 547 flagged segments contain 414 of the 516 stressed segments, about 80%. Picking the same number of segments at random would catch about 282.</p>
+
+          <figure class="chart">
+            <figcaption>Stressed segments caught per 1,000 segments reviewed</figcaption>
+            <table class="chart__table">
+              <thead><tr><th scope="col">Review approach</th><th scope="col">Segments read</th><th scope="col">Stressed segments caught (of 516)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Model B flags</th><td>547</td><td>414 (about 80%)</td></tr>
+                <tr><th scope="row">Same number picked at random</th><td>547</td><td>282 (about 55%)</td></tr>
+              </tbody>
+            </table>
+            <div class="bars" aria-hidden="true">
+              <div class="bars__row"><span>Model B flags</span><span class="bars__track"><span class="bars__bar bars__bar--b" style="width:80.2%"></span></span></div>
+              <div class="bars__row"><span>Random pick</span><span class="bars__track"><span class="bars__bar bars__bar--a" style="width:54.7%"></span></span></div>
+            </div>
+            <p class="chart__key">Bars show the share of the 516 stressed segments in the test set that each approach catches.</p>
+          </figure>
+
+          <p>Model A is less accurate, but it is still useful for explaining which language features go with stress.</p>
+
+          <h2>Business takeaway</h2>
+          <p>Reviewing every post by hand does not scale. The model&rsquo;s value is in deciding which posts a person should look at first. A person still makes the final call.</p>
+
+          <h2>Limitations</h2>
+          <ul>
+            <li>Dreaddit is about half stressed, but stress is much rarer on Reddit overall. Accuracy and the workload savings must be tested again on real, unbalanced data before anyone relies on them.</li>
+            <li>The labels describe the text, not the person. This is not a diagnostic tool.</li>
+            <li>The word patterns are descriptive, not causal.</li>
+          </ul>
+
+          <h2>Sources</h2>
+          <ul class="sources">
+            <li>Turcan, E., &amp; McKeown, K. (2019). Dreaddit: the Reddit dataset for stress analysis in social media.</li>
+            <li>Reddit Transparency Report 2019.</li>
+            <li>Reddit, Inc. Form 10-K for the fiscal year 2025.</li>
+          </ul>
         </div>
 
         <nav class="next-project" aria-label="Next project">
           <p class="muted">Next project</p>
-          <a href="project-3.html">Business essay</a>
+          <a href="project-3.html">Campus premium</a>
         </nav>
       </div>
     </article>
 
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap">
-        <h2 id="contact-title" class="contact__line">Placeholder line inviting people to get in touch.</h2>
+        <h2 id="contact-title" class="contact__line">Get in touch.</h2>
         <ul class="contact__links">
-          <li><a href="mailto:name@example.com">name@example.com</a></li>
-          <li><a href="https://www.linkedin.com/" rel="noopener">LinkedIn</a></li>
+          <li><a href="mailto:hsuanyu5@illinois.edu">hsuanyu5@illinois.edu</a></li>
+          <li><a href="https://www.linkedin.com/in/hsuanyu-sabrina-shih/" rel="noopener">LinkedIn</a></li>
           <li><a href="https://github.com/hsuanyushih" rel="noopener">GitHub</a></li>
         </ul>
       </div>

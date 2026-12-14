@@ -44,3 +44,111 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 - Replace placeholders with real content (positioning line, About text, 8 projects, contact email and LinkedIn).
 - Decide the third analysis/business project (see Round 0 note).
 - Test on a real phone.
+
+## Round 2 (partial): HGT thesis page and About page — branch `content-v1`
+
+**Request:** Replace placeholders with real content, starting with the HGT thesis page (Project A) and the About page.
+
+**What I did**
+- About page: real introduction, MBA and BBA background, Gies MSBA study dates, and contact links. "Outside of work" is a marked placeholder until you send interests.
+- HGT thesis page (`work/project-1.html`): written from the repository's five notebooks. Covers the problem, data collection, LLM brand extraction, the graph, features, training and recommendation. Results and "what I would do next" are marked placeholders.
+- Added a `.todo` style so placeholder text is visible.
+
+**What I checked**
+- Screenshots of all five page types (home, work, about, project 1 and 2) at 375px and 1280px. No horizontal scrolling and no text under 14px.
+- Every image has alt text.
+- Relative links and asset paths resolve.
+
+**Problems found and fixed**
+- The About lead said "I work where…", which overstated my role. Changed to "I am interested in where…".
+- The HGT page first said brands were linked by industry or audience. The notebook links them by feature similarity, so I corrected it.
+
+**Still open**
+- HGT results: cross-validated AUC and AP, the baseline, the Samsung top-five example, and the next-steps paragraph. The notebooks save no results, so these numbers have to come from you.
+- About: interests section.
+- Contact block still uses placeholder links on 18 other pages (home, work, projects 2–8). To be replaced together in one commit.
+- Remaining Round 2 pages: projects 2–8, the work page, and the home page.
+- GitHub Pages: enabled by the owner. Live-site check not verified from this session (blocked by proxy).
+
+### Round 2, batch 2: Dreaddit team project and home page
+
+**Request:** Add the Dreaddit stress-detection project as the third analysis project, and feature HGT, campus-premium and Dreaddit on the home page.
+
+**What I did**
+- Dreaddit page (`work/project-2.html`): team project, four members. Teammates' names are not listed. It states that the project was a team effort and marks my three parts: community stress-rate comparison and EDA, integrating the team's parts into the final deck, and the business case for supporting human review. Problem, data, approach, findings and takeaway are placeholders until the deck and charts are provided.
+- Home page: featured cards now show HGT (links to its page), campus-premium (links to its GitHub repository until its own page exists) and Dreaddit (links to its page). The essay card was removed from the home grid; it still appears on the work page.
+- Added a `.todo-figure` style for chart placeholders.
+
+**What I checked**
+- Home and Dreaddit pages at 375px and 1280px: no horizontal scrolling, no text under 14px, every image has alt text.
+
+**Still open**
+- Dreaddit numbers, charts and approach text. Waiting for the deck and key charts.
+- Confirm the sentence that the classifier and modelling were done by the team as a whole.
+- Confirm the business takeaway wording.
+- Home positioning line: two or three options to choose from.
+- campus-premium page: the home card links to the repository for now.
+
+### Round 2, batch 3: Dreaddit results
+
+**Request:** Replace the Dreaddit placeholders with the results, limits and sources from the team's executive summary. Paraphrase; do not commit the report.
+
+**What I did**
+- Wrote problem, data, approach, findings, business takeaway, limitations and sources on `work/project-2.html`, paraphrased from the summary. The report PDF is not in the repo.
+- Two charts drawn from the summary's numbers: Model A vs. Model B on the test set, and stressed segments caught per 1,000 reviewed (Model B vs. random). Each chart has a table with the same values, and the bars are hidden from screen readers.
+- Stated plainly that Model B's advantage is not statistically significant (McNemar p = 0.25).
+- Added limitations: the half-stressed dataset, labels describing text rather than people, and descriptive rather than causal word patterns.
+
+**What I checked**
+- Checked the arithmetic: 547 flagged of 1,000 is about 45% fewer segments read; 414 of 516 is about 80%; 282 of 516 is about 55% at random.
+- 375px and 1280px: no horizontal scrolling and no text under 14px. Fixed a chart row that wrapped onto two lines.
+
+**Still open**
+- Confirm the sentence that the classifier and modelling were the team's work.
+- Home positioning line (options sent earlier).
+- Project D essay: slot 8 (Business essay) is a placeholder until the LinkedIn text is provided.
+- campus-premium page.
+
+### Round 2, batch 4: home line, campus-premium page, contact block
+
+**Request:** Use option 2 as the home positioning line; write a standalone campus-premium page and link the home card to it; put the same contact block on every page.
+
+**What I did**
+- Home hero line: option 2. The supporting line is a short factual sentence (MS at Gies, after an MBA at NTPU).
+- Campus-premium page (`work/project-3.html`): question, data, what the site does, a campus-median table, how it was checked, limits and sources. It links to the live site and the repository. Home and work cards now point to this page.
+- Contact block on every page: email, LinkedIn and GitHub as given.
+
+**Numbers on the campus-premium page**
+- Recounted from `data/college_town_home_sales.csv` in the campus-premium repo: 35,442 rows; 35,371 valid sales ($10,000 to $5,000,000); 11 universities; 18 cities.
+- Campus medians of valid sales: Davis $889,000 (941 sales); UNC Chapel Hill $725,000 (3,002); UVA $613,000 (2,759); UIUC $245,000 (3,663). Labelled as campus-wide medians, not controlled for size, type or distance.
+
+**What I checked**
+- 375px and 1280px on index, work, about, projects 1 to 4: no horizontal scrolling, no text under 14px, every image has alt text.
+
+**Still open**
+- HGT page: still has placeholder results. The HGT numbers have not been sent.
+- Work page lead line is still a placeholder.
+- Essay (Project D): its placeholder slot was reused for campus-premium. The essay needs a new slot.
+- Live site for campus-premium is cited from its README and has not been checked from here.
+
+### Round 2, batch 5: HGT thesis results, method, About wording, project chain, essay slot
+
+**Request:** Use the thesis Chapter 4 numbers; make the HGT method follow the thesis; fix the Next-project chain; reword the About "Before that" paragraph; keep the DSRS summary off the site; give the Project D essay its own slot.
+
+**What I did**
+- HGT page: dataset counts, the six edge types, the 80/10/10 transductive split with 1:1 negatives, final five-fold results (AUC 0.8856 ± 0.0149, AP 0.7834 ± 0.0200), the baseline table and a bar chart of AUC, the ablation, and the Samsung top five. Stated that HGT has the highest AUC but XGBoost and Random Forest have higher AP, and that the baselines used a different split. Removed the brand-to-brand sentence and the popularity adjustment, which are not in the thesis.
+- About page: the NSTC and NTPU assistant roles (September 2024 to June 2026) are described as during the MBA.
+- Next-project links now run 1 → 2 → … → 8 → 1, and each label matches the target page's current title.
+- Essay: the "Learning note" slot became the Business essay (Writing). The page is a placeholder until the LinkedIn text is provided.
+- DSRS: not on the site or in the log. `project-5` is a neutral placeholder.
+
+**What I checked**
+- Chain and labels checked by parsing every page's Next-project link.
+- Overflow, font size and alt text checked at 375px and 1280px on every page.
+
+**Still open**
+- Confirm the HGT "What I would do next" text, which is still a placeholder.
+- The essay text.
+- Work-page lead line placeholder.
+- Campus-premium live link not checked from here.
+- Home positioning line, supporting line.

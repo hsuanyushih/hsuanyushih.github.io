@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Business essay — Hsuan-Yu Shih</title>
-  <meta name="description" content="One-line summary of the argument in the essay.">
+  <title>Campus premium: college-town home prices and distance to campus — Hsuan-Yu Shih</title>
+  <meta name="description" content="An interactive site built from 35,442 home sales around 11 universities, asking how college-town home prices relate to distance from campus.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -27,43 +27,69 @@
     <article>
       <header class="page-intro wrap">
         <a class="back-link" href="../work.html">Back to all work</a>
-        <h1>Business essay</h1>
-        <p class="lead">One-line summary of the argument in the essay.</p>
+        <h1>Campus premium</h1>
+        <p class="lead">How do home prices in college towns change with distance from campus? An interactive site built from 35,442 home sales around 11 universities.</p>
         <dl class="project-meta">
-          <div><dt>Category</dt><dd>Writing</dd></div>
+          <div><dt>Category</dt><dd>Data</dd></div>
           <div><dt>Year</dt><dd>2026</dd></div>
-          <div><dt>Role</dt><dd>Placeholder role</dd></div>
-          <div><dt>Tools</dt><dd>Placeholder tools</dd></div>
+          <div><dt>Role</dt><dd>Chose the questions, reviewed every change, and checked the figures. Built with a coding agent.</dd></div>
+          <div><dt>Tools</dt><dd>HTML, CSS, JavaScript, Leaflet, Python for checks</dd></div>
         </dl>
       </header>
 
       <div class="wrap">
-        <figure class="project-hero">
-          <div class="card__media"><img src="../assets/img/placeholder-3.svg" alt="Placeholder for the main project image" width="1200" height="900"></div>
-          <figcaption>Caption for the main image.</figcaption>
-        </figure>
-
         <div class="prose">
-          <h2>The problem</h2>
-          <p>Placeholder: what question or need started this project, and why it mattered. Two or three sentences a reader can follow without having taken the course.</p>
+          <p>Live site: <a href="https://hsuanyushih.github.io/campus-premium/" rel="noopener">hsuanyushih.github.io/campus-premium</a>. Source: <a href="https://github.com/hsuanyushih/campus-premium" rel="noopener">github.com/hsuanyushih/campus-premium</a>.</p>
 
-          <h2>What I did</h2>
+          <h2>The question</h2>
+          <p>Students, families and buyers often want to know how much a short walk to campus costs. Campus premium asks how home prices in college towns relate to distance from campus. The site is also useful to researchers comparing housing across university towns.</p>
+
+          <h2>The data</h2>
+          <p>The dataset holds 35,442 home sales around 11 universities in 18 cities and towns. The sales were collected in March 2026 from public property listings. Each row has the sale price, distance to campus in miles, the listing and sale dates, home features, and annual tax.</p>
+          <p>The site uses only sales priced from $10,000 to $5,000,000. That leaves out 71 rows, so 35,371 sales are used for the site&rsquo;s figures. Every figure on the site is computed in the browser from the same data file. No number is typed in by hand.</p>
+
+          <h2>What the site does</h2>
           <ul>
-            <li>Placeholder for a concrete contribution</li>
-            <li>Placeholder for a second contribution</li>
-            <li>Placeholder for a third contribution</li>
+            <li><strong>Ten questions.</strong> A report answers ten questions, such as which city has the highest median sale price, which campus area has the highest tax-to-price ratio, and how far from campus the homes a budget buys are. Each chart shows the same figures as its answer.</li>
+            <li><strong>Explore the sales.</strong> Filters for campus, city, year, bedrooms, price, living area, distance to campus and home features drive a map, a scatter plot of distance against price, a budget section, a side-by-side comparison and a sortable table of cities.</li>
+            <li><strong>Insights and data quality.</strong> Short notes on extreme prices, how the site handles them, and how the site was built.</li>
           </ul>
 
-          <h2>Process</h2>
-          <p>Placeholder: the steps taken, the choices made along the way, and what changed after testing or feedback.</p>
-
-          <figure class="project-figure">
-            <div class="card__media"><img src="../assets/img/placeholder-4.svg" alt="Placeholder for a process image or chart" width="1200" height="900" loading="lazy"></div>
-            <figcaption>Caption explaining what this chart or image shows.</figcaption>
+          <h2>A first look at the campus medians</h2>
+          <p>As a first check, I computed the median sale price for each campus from the valid sales. Davis has the highest median and Illinois has the lowest, as the table shows.</p>
+          <figure class="chart">
+            <figcaption>Median sale price of valid sales, selected campuses</figcaption>
+            <table class="chart__table">
+              <thead><tr><th scope="col">Campus</th><th scope="col">Median sale price</th><th scope="col">Sales</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">University of California, Davis</th><td>$889,000</td><td>941</td></tr>
+                <tr><th scope="row">University of North Carolina at Chapel Hill</th><td>$725,000</td><td>3,002</td></tr>
+                <tr><th scope="row">University of Virginia</th><td>$613,000</td><td>2,759</td></tr>
+                <tr><th scope="row">University of Illinois Urbana-Champaign</th><td>$245,000</td><td>3,663</td></tr>
+              </tbody>
+            </table>
+            <p class="chart__key">These are campus-wide medians. They do not adjust for home size, home type or distance, so they are a starting point, not a finding about distance.</p>
           </figure>
 
-          <h2>Outcome</h2>
-          <p>Placeholder: the result, what it shows, and a link to the live project, repository or full write-up.</p>
+          <h2>How I checked it</h2>
+          <ul>
+            <li>I recounted the rows, the valid sales, the universities and the cities from the data file, and they match the figures on the site.</li>
+            <li>The median figures on the site were checked against a separate calculation.</li>
+            <li>I reviewed each change in its own pull request, and tested the page in a headless browser at phone, tablet and desktop widths, in light and dark mode.</li>
+          </ul>
+
+          <h2>Limits</h2>
+          <ul>
+            <li>The figures are as the source reported them. They have not been checked against county records.</li>
+            <li>Campus medians mix different towns, home types and sizes, so they do not show the effect of distance on its own.</li>
+            <li>The sales are a single snapshot collected in March 2026.</li>
+          </ul>
+
+          <h2>Sources</h2>
+          <ul class="sources">
+            <li>College-town home sales dataset, version 1.0 (2026). University of Illinois&ndash;Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026.</li>
+            <li>Map tiles from OpenStreetMap; mapping library Leaflet 1.9.4.</li>
+          </ul>
         </div>
 
         <nav class="next-project" aria-label="Next project">
@@ -75,10 +101,10 @@
 
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap">
-        <h2 id="contact-title" class="contact__line">Placeholder line inviting people to get in touch.</h2>
+        <h2 id="contact-title" class="contact__line">Get in touch.</h2>
         <ul class="contact__links">
-          <li><a href="mailto:name@example.com">name@example.com</a></li>
-          <li><a href="https://www.linkedin.com/" rel="noopener">LinkedIn</a></li>
+          <li><a href="mailto:hsuanyu5@illinois.edu">hsuanyu5@illinois.edu</a></li>
+          <li><a href="https://www.linkedin.com/in/hsuanyu-sabrina-shih/" rel="noopener">LinkedIn</a></li>
           <li><a href="https://github.com/hsuanyushih" rel="noopener">GitHub</a></li>
         </ul>
       </div>
