@@ -221,3 +221,5 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 **Still open**
 - Photo credit (see above).
 - Check the campus-premium images against the live site.
+
+**Photo credit:** the owner confirmed the cover photo is their own. No credit line is needed.
