@@ -152,3 +152,22 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 - Work-page lead line placeholder.
 - Campus-premium live link not checked from here.
 - Home positioning line, supporting line.
+
+### Round 3: home cover photo
+
+**Request:** Use the attached photo as the home cover (`assets/img/cover.jpg`, under 300 KB), with a dark overlay that keeps white headline and nav text at WCAG AA.
+
+**What I did**
+- Saved the photo as `assets/img/cover.jpg` (676×1200, 133 KB).
+- Wrapped the home header and hero in a `.cover` block so the photo sits behind the nav and headline.
+- Overlay: a left-to-right gradient, 0.72 on the left to 0.6 on the right. The starting point of 0.3 failed contrast.
+- Desktop crop: 72% 62%. Phone crop: 60% 40%, which keeps the light spots on the right.
+- The photo has no visible credit, so no credit line is in the footer.
+
+**What I checked**
+- Contrast against the brightest pixel behind each text box (nav, headline, supporting line), with the text hidden: 4.65:1 minimum at 375px, 5.39:1 at 1280px. WCAG AA for normal text is 4.5:1.
+- Screenshots at 375px and 1280px.
+
+**Still open**
+- The overlay makes the blue look darker than the original photo. The gradient can be lightened if AA is relaxed for large text only.
+- Photo credit, if you have one.
