@@ -103,15 +103,26 @@
             </table>
           </figure>
 
+          <h2>Why it matters for brands</h2>
+          <p>Brands usually screen creators by visible numbers such as subscribers, views and engagement. Those numbers don&rsquo;t show whether a creator&rsquo;s content actually fits the brand. I built the model to turn a large pool of channels into a short top-k list, using their content, brand mentions and past collaborations. It works as a first-stage shortlist: a marketer still makes the decision, weighing budget, brand image, reputation and audience fit.</p>
+
           <h2>Limits</h2>
           <ul>
-            <li>The baselines use a different split, so the comparison is indicative rather than exact.</li>
-            <li>The model ranks likely partners; it does not measure how a collaboration would perform.</li>
-            <li>The data covers Traditional Chinese YouTube channels only.</li>
+            <li><strong>Popularity bias:</strong> well-connected channels still tend to rank high.</li>
+            <li><strong>Static snapshot:</strong> the graph does not capture change over time, so new or fast-growing creators can be missed.</li>
+            <li><strong>Brand mentions:</strong> they come only from titles and descriptions, so sponsorships mentioned only out loud in the video are missed.</li>
+            <li><strong>Labels:</strong> collaboration and ordinary use are labelled with keyword rules, which adds some label noise.</li>
+            <li><strong>Negatives:</strong> a missing collaboration edge is treated as a negative, though it may simply be unobserved.</li>
+            <li><strong>Cold start:</strong> only channels and brands already in the graph can be scored.</li>
+            <li><strong>Scope:</strong> the data covers Taiwanese, Traditional Chinese YouTube only.</li>
           </ul>
 
           <h2>What I would do next</h2>
-          <p class="todo">[Placeholder: the next step I would take. To be written with you.]</p>
+          <ul>
+            <li>Transcribe the video audio (for example with Whisper) and extract brands from the transcripts, to catch sponsorships that are only spoken.</li>
+            <li>Add timestamps to the graph, so recommendations follow recent trends and can surface emerging creators.</li>
+            <li>Re-rank the final list for diversity across creator size, content category and audience, to reduce popularity bias and avoid near-identical recommendations.</li>
+          </ul>
 
           <h2>Source</h2>
           <p>The code for each stage is in the public repository, one notebook per stage: <a href="https://github.com/hsuanyushih/Youtube-Brand-Channel-Recommendation-via-HGT" rel="noopener">Youtube-Brand-Channel-Recommendation-via-HGT on GitHub</a>. The thesis itself is not yet public.</p>
