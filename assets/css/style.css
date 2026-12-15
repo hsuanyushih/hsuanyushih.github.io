@@ -543,6 +543,8 @@ th, td { font-weight: 500; }
   color: #fff;
   text-shadow: 0 1px 22px rgba(15, 25, 45, 0.75), 0 0 6px rgba(15, 25, 45, 0.35);
 }
+/* Featured titles get the wider soft shadow used on "See all projects", so they clear 4.5:1 over bright spots of the photo */
+.cover .fig__title a { text-shadow: 0 1px 22px rgba(15, 25, 45, 0.75), 0 0 6px rgba(15, 25, 45, 0.35), 0 0 14px rgba(15, 25, 45, 0.6), 0 0 22px rgba(15, 25, 45, 0.6); }
 .cover .fig__title a:hover,
 .cover .featured-wide__more a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .cover .featured-wide__more a { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; text-shadow: 0 1px 22px rgba(15, 25, 45, 0.75), 0 0 6px rgba(15, 25, 45, 0.35), 0 0 14px rgba(15, 25, 45, 0.6), 0 0 22px rgba(15, 25, 45, 0.6); }

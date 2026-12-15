@@ -520,3 +520,16 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
   - featured-dreaddit-wide.jpg: no fallback serif, no tracks (round 20).
   - deck-grain-p2 and deck-streaming-p2 (team slides, used on the grain and streaming project pages): the team's own fonts, no grey tracks.
 - Checked at 375px on the home and work pages: no horizontal scroll and no text under 14px.
+
+### Round 22: new filenames for changed images; HGT chart replaced (branch image-renames-hgt)
+
+- Naming rule from now on: whenever an image's content changes, it gets a new filename, so visitors do not keep an old cached copy.
+- Renamed (content unchanged except the replacement in round 20 and 21):
+  - featured-dreaddit-wide.jpg → featured-dreaddit-wide-v2.jpg (1600 × 330)
+  - featured-dreaddit-wide-960.jpg → featured-dreaddit-wide-v2-960.jpg (960 × 198)
+  - featured-dreaddit-mobile.jpg → featured-dreaddit-mobile-v2.jpg (900 × 600)
+- HGT chart: the new image (featured-hgt-v2-960.jpg, 960 × 600, 16:10, Cormorant title, no grey tracks) is used on the home card and the work card at all widths, with srcset. featured-hgt-v2.jpg is 1600 × 1000, made by Lanczos upscaling of the 960 file; no 1600 × 1000 source was supplied, so it adds no detail.
+- The separate HGT phone version is gone. featured-hgt-wide.jpg and featured-hgt-mobile.jpg are deleted.
+- Alt text: "Test AUC by model: Logistic Regression 0.756, Bipartite-GraphSAGE 0.780, Random Forest 0.852, XGBoost 0.867, HGT 0.886".
+- Cover contrast: the HGT title on phones measured 3.93:1 with the new image. The featured titles now have the wider soft shadow used on "See all projects", and the lowest value is 4.50:1 (phones, at one scroll position).
+- Checks at 375px and 1280px on the home and work pages: all images load, no failed requests, no horizontal scroll, no text under 14px.
