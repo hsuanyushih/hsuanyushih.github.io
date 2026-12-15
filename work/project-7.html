@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Making project two — Hsuan-Yu Shih</title>
-  <meta name="description" content="One-line summary of the thing that was made.">
+  <title>Building this site with an AI agent — Hsuan-Yu Shih</title>
+  <meta name="description" content="What I learned from building my portfolio with Claude in five days.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -27,43 +27,28 @@
     <article>
       <header class="page-intro wrap">
         <a class="back-link" href="../work.html">Back to all work</a>
-        <h1>Making project two</h1>
-        <p class="lead">One-line summary of the thing that was made.</p>
+        <h1>Building this site with an AI agent</h1>
+        <p class="lead">What I learned from building my portfolio with Claude in five days.</p>
         <dl class="project-meta">
-          <div><dt>Category</dt><dd>Making</dd></div>
+          <div><dt>Category</dt><dd>Writing</dd></div>
           <div><dt>Year</dt><dd>2026</dd></div>
-          <div><dt>Role</dt><dd>Placeholder role</dd></div>
-          <div><dt>Tools</dt><dd>Placeholder tools</dd></div>
+          <div><dt>Role</dt><dd>Author</dd></div>
         </dl>
       </header>
 
       <div class="wrap">
-        <figure class="project-hero">
-          <div class="card__media"><img src="../assets/img/placeholder-7.svg" alt="Placeholder for the main project image" width="1200" height="900"></div>
-          <figcaption>Caption for the main image.</figcaption>
-        </figure>
+        <div class="prose essay">
+          <p>I built this site in five days with two Claude sessions: one to plan and review, and Claude Code to write the HTML and CSS, commit and open pull requests. Every change went through a branch and a pull request, and every round is recorded in <a href="https://github.com/hsuanyushih/hsuanyushih.github.io/blob/main/AGENT_LOG.md" rel="noopener">AGENT_LOG.md</a>. Here is what that taught me.</p>
 
-        <div class="prose">
-          <h2>The problem</h2>
-          <p>Placeholder: what question or need started this project, and why it mattered. Two or three sentences a reader can follow without having taken the course.</p>
+          <p>The agent is fast, but the first answer is not the final one. My cover started as a soft, light blue photo. To make the white headline readable, the agent measured contrast against the single brightest spot behind the text and darkened the photo until even that spot passed. It passed, but the cover turned dark navy and lost the reason I chose it. The fix was to be precise about the rule: a large headline only needs 3:1, small text needs 4.5:1, and the brightest pixel is too strict a test. The overlay went from 0.72 to 0.4, and the photo came back.</p>
 
-          <h2>What I did</h2>
-          <ul>
-            <li>Placeholder for a concrete contribution</li>
-            <li>Placeholder for a second contribution</li>
-            <li>Placeholder for a third contribution</li>
-          </ul>
+          <p>The source of truth is the finished work, not the files around it. The first version of <a href="project-1.html">my thesis</a> page described brand-to-brand links that existed in my notebooks but not in the final model in my thesis. Nothing looked wrong on the page. It was only wrong against the thesis, so I checked every number and claim against the thesis and the team decks before merging.</p>
 
-          <h2>Process</h2>
-          <p>Placeholder: the steps taken, the choices made along the way, and what changed after testing or feedback.</p>
+          <p>Checking goes both ways. In one interval, I had rounded a number twice and written 49.8%; the agent recomputed it from the counts and found 49.7%. It also noticed that a coding challenge I had planned to include asked for its repository to stay private, so that project stayed off the site.</p>
 
-          <figure class="project-figure">
-            <div class="card__media"><img src="../assets/img/placeholder-8.svg" alt="Placeholder for a process image or chart" width="1200" height="900" loading="lazy"></div>
-            <figcaption>Caption explaining what this chart or image shows.</figcaption>
-          </figure>
+          <p>Process is part of the result. Uploading the files through GitHub&rsquo;s website would have been faster on the first day, but it would have replaced my commit history with one large commit. Small pull requests made each round easy to review, and easy to undo.</p>
 
-          <h2>Outcome</h2>
-          <p>Placeholder: the result, what it shows, and a link to the live project, repository or full write-up.</p>
+          <p>What I would keep doing: write constraints as numbers, not adjectives; ask for screenshots at phone and desktop width before merging; and treat the agent as a fast collaborator whose work I still have to read.</p>
         </div>
 
         <nav class="next-project" aria-label="Next project">
