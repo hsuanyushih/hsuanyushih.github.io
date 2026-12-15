@@ -239,3 +239,128 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 
 **Still open**
 - Check the wording against thesis Chapter 5 before merging.
+### Round 4: Photography project (branch photo-v1)
+
+**Request:** Add a photography series as project slot 4 (was "Design project"), category Photography, with Photography in the work-page filters. Strip metadata from the three photos, export them at 2000px and 900px, and keep the total under about 1.5 MB.
+
+**What I did**
+- Exported three JPEGs from the owner's own photos at 2000px and 900px long edge, quality 82, with no EXIF, GPS or XMP metadata. The colour profile is kept. Total image weight is about 1.15 MB.
+- New page work/project-4.html, "Held up to the place": one-line summary, a short intro in the owner's voice (draft, to be reworded), and three photos with place, month and year captions. Photos are never cropped. On desktop two sit side by side and the third sits on its own row; on phones they stack one per row.
+- work.html: the Design filter is replaced by Photography, and card 4 is now the Photography card with the market photo as its image.
+- project-3.html: the next-project link now points to "Held up to the place".
+- style.css: a small `.photo-series` block at the end of the file.
+
+**What I checked**
+- Screenshots at 375px and 1280px: no horizontal scroll, no text under 14px, every image has alt text, the next-project chain resolves (project 3 to 4 to 5).
+- Metadata: re-read the exported files and found no EXIF, GPS or XMP tags.
+
+**Still open**
+- The Design filter is removed, since no project is in that category now. Re-add it if a design project comes back.
+- The intro sentence is a draft in the owner's voice and should be checked.
+
+### Round 6: Dreaddit page, my community analysis (branch dreaddit-v2)
+
+**Request:** Add my own community analysis to the Dreaddit page, with a chart and table, a line under My role about organising the analysis package and the Python check, and a line about AI use.
+
+**What I did**
+- work/project-2.html: new section under Findings, "My part: which communities post the most stress". It has a table (community, stressed, n, share, 95% interval) and a horizontal bar chart. Bars for communities above the overall 52.3% are accent-coloured; the rest are grey. Each row has a thin 95% Wilson interval line, a dashed line at 52.3%, and n on the right. Followed by the two takeaway paragraphs (concentration, and caution on small communities and text vs. people).
+- My role: added the analysis-package and Python-check line, and the AI-use line, as written.
+- The chart is generated from the counts you supplied. The table is the accessible version; the chart is hidden from screen readers.
+- style.css: chart and table styles for this section. The table scrolls horizontally on phones.
+
+**What I checked**
+- Recomputed shares and the overall rate (1,857 of 3,553 = 52.3%) from the counts: they match. Recomputed Wilson intervals match your table to 0.1 points, except almost homeless lower bound, which recomputes to 49.7% against 49.8% in your table. The page shows 49.8%, as supplied.
+- Screenshots at 375px and 1280px: no horizontal page scroll (the table scrolls within its own box on phones), no text under 14px, alt text on every image (none added), internal links resolve.
+- No teammates' names, dataset files or team notebooks were added.
+
+**Still open**
+- The almost homeless lower bound (49.7 vs 49.8) should be confirmed against the source.
+### Round 5: photography page trimmed, essay added (branch content-v3)
+
+**Request:** Photography page: places only, no intro or summary, shorter alt text. Essay in slot 8, "Why Gies", with the owner's LinkedIn text as the body, a source line, and no placeholder image.
+
+**What I did**
+- work/project-4.html: removed the summary and intro paragraph. Captions are unchanged. Alt text is now the photo's subject plus the place. The page description is now "Photography: Osaka, Hallstatt, Melbourne."
+- work.html: photography card description is "Osaka, Hallstatt, Melbourne". Slot 8 is now the "Why Gies" card, with a text-only card image (serif words on the surface colour, no placeholder box).
+- work/project-8.html: rewritten as the essay. The body is the owner's text, unchanged, with no hashtags, emoji or tag. "my thesis" links to work/project-1.html. The last line reads "Originally posted on LinkedIn, November 2026.", with LinkedIn linking to the owner's profile, since the post's own URL is not known.
+- work/project-7.html: the next-project link now reads "Why Gies".
+- style.css: a text-card style and essay paragraph sizing.
+
+**What I checked**
+- The body text was checked against the request. No typos were found, so no words were changed.
+- Screenshots at 375px and 1280px: no horizontal scroll, no text under 14px, alt text on every image, next-project links resolve.
+
+**Still open**
+- The LinkedIn source line links to the profile, not the post. Add the post URL if you want to link it.
+
+### Round 7: Dreaddit interval fix, BADM 554 project in slot 5 (branch badm554-v1)
+
+**Request:** Correct the almost homeless lower bound to 49.7% and merge PR #7. Replace project slot 5 ("Code project") with the BADM 554 final, "Where does U.S. grain move?", Data category, using the team deck as source without committing it or screenshots of it.
+
+**Dreaddit (PR #7, merged)**
+- Almost homeless lower bound is 49.7% in the table and the chart (the interval line position and width were recomputed to match).
+- PR #7 had conflicts with main after PR #6. They were in appended sections of AGENT_LOG.md and style.css; both sides were kept.
+
+**What I did**
+- work/project-5.html: rewritten for the BADM 554 project. It has the question, team and role (no teammates named), a data model in HTML boxes (dim_state, dim_commodity, fact_state_year_commodity, fact_water_unassigned, with the water table marked as kept out of state totals), the reconciliation notes, the failed row-count check (52 to 50 states, 104 to 100 rows) and its fix, the 2022 results as a table and a horizontal bar chart, the takeaway, the AI-use line and sources.
+- work.html: card 5 is a text-only card (no placeholder image), titled and described as in the summary.
+- project-4.html: next-project link now reads "Where does U.S. grain move?".
+- style.css: data-model box styles, and a value column for the results bars. Inline code in the diagram is set to the site's text size.
+
+**What I checked**
+- Results arithmetic: the 81% and 42% shares of 80.4 Mt, and 85% of $23.1 billion, match the figures given.
+- Screenshots at 375px and 1280px: no page horizontal scroll, no text under 14px, alt text on every image (no image added on this page), internal links resolve.
+- Only HTML, CSS and this log were committed. The team deck, its screenshots and the team's names are not in the repo.
+
+**Assumptions to confirm**
+- "Year 2026" in the project meta, and "2022" for the results year as given.
+- Tools listed as "BigQuery" only (taken from the AI-use line).
+
+### Round 8: ESL 510 streaming research in slot 6 (branch streaming-v1)
+
+**Request:** Replace project slot 6 ("Making project one") with the ESL 510 research presentation, "What drives the choice of streaming platform?", Data category. Source: the team deck, not committed. No teammates named.
+
+**What I did**
+- work/project-6.html: rewritten. It has the question, method (Google Form, 10 questions, 29 participants and their age bands), the average-ranking results as a table and a horizontal bar chart (scale 0 to 5), the other findings, the discussion on ads, cancellations, age and recommendations, the takeaway, the limits (small convenience sample; the age comparison rests on groups of 11 and 18), the AI-use line and sources.
+- work.html: card 6 is a text-only card in the Data category, with no placeholder image. The "Making" filter still has project 7.
+- project-5.html: next-project link now reads "What drives the choice of streaming platform?".
+- style.css: no new rules; the existing chart classes are reused.
+- I kept the category as Data and did not add a Research filter.
+
+**What I checked**
+- Compared every number with the team deck: age bands (3, 15, 5, 6, total 29), ranking averages, Netflix (about 2 in 3), 72%, 69%, ads (48.3%, 31%, 13.8%), cancellations, 73% vs 33%, 62%. They match. The bar widths are value / 5.
+- Screenshots at 375px and 1280px: no horizontal scroll, no text under 14px, alt text on every image (no image added on this page), and the next-project links resolve.
+- The deck (PDF) and its slide images are not in the repo. Team members are not named.
+
+**Still open**
+- The "Limits" items and the AI-use line follow your wording.
+
+### Round 9: About page, Outside of work (branch about-v2)
+
+**Request:** Replace the "Outside of work" placeholder with the owner's text, linking "photo series" to work/project-4.html. If "What I'm learning now" still has placeholders, replace it with the four bullet points supplied.
+
+**What I did**
+- about.html: the "Outside of work" placeholder is replaced with the owner's text. "photo series" links to work/project-4.html.
+- about.html: "What I'm learning now" was not changed. It is written paragraph text, not a placeholder, so the condition in the request was not met. The four bullets were not added.
+
+**What I checked**
+- Screenshots at 375px and 1280px: no horizontal scroll, no text under 14px, alt text on every image, and the photo-series link resolves.
+
+**Still open**
+- "What I'm learning now" is still the paragraph. Ask if the four bullets should replace it.
+- The portrait is still the placeholder image, with alt text saying it is to be replaced.
+
+### Round 10: About page portrait and current semester (branch about-v2)
+
+**Request:** Keep "What I'm studying now" and add "This semester I'm working on:" with four bullets, keeping the Bosch item to one line. Use the owner's own portrait with the metadata stripped, at about 800px and 1600px, with the alt text "Portrait of Hsuan-Yu (Sabrina) Shih". Run the checks and merge PR #10.
+
+**What I did**
+- about.html: "What I'm studying now" is kept. The four bullets follow it under "This semester I'm working on:". The Bosch item is one line and is the only mention of that project on the site.
+- Portrait: exported at 800px and 1600px long edge (600 × 800 and 1200 × 1600), quality 82, no EXIF, GPS or XMP metadata, colour profile kept. The page uses srcset and the alt text you gave.
+- style.css: the photo frame is 3:4 instead of 4:5, so the whole portrait shows without cropping.
+- portrait-placeholder.svg is no longer used by the page. It is still in the repo.
+
+**What I checked**
+- Screenshots at 375px and 1280px: no horizontal scroll, no text under 14px, the portrait has alt text, and the photo-series link resolves.
+- Metadata: re-read both exports; no EXIF, GPS or XMP.
+- Search: "Bosch" and "vehicle" appear only in the one bullet.

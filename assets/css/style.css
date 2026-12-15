@@ -335,7 +335,7 @@ main { display: block; }
 @media (min-width: 860px) {
   .about { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xl); align-items: start; }
 }
-.about__photo { aspect-ratio: 4 / 5; background: var(--surface); max-width: 26rem; }
+.about__photo { aspect-ratio: 3 / 4; background: var(--surface); max-width: 26rem; }
 .about__photo img { width: 100%; height: 100%; object-fit: cover; }
 .about__body h2 { margin-top: var(--space-l); }
 
@@ -498,3 +498,67 @@ main { display: block; }
   .hero__row { position: relative; display: block; }
   .hero__row .button-outline { position: absolute; right: 0; bottom: 0.4rem; }
 }
+
+/* Photography project: full-width photos, never cropped */
+.photo-series { display: grid; gap: var(--space-l); margin: var(--space-l) 0; }
+.photo { margin: 0; }
+.photo img { width: 100%; height: auto; background: var(--surface); }
+.photo figcaption { font-size: var(--step--1); color: var(--muted); margin-top: var(--space-xs); }
+@media (min-width: 641px) {
+  .photo-series { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-l) var(--space-m); }
+}
+
+/* Community stress-share chart (horizontal bars, 0-80% scale) */
+.comm { display: grid; gap: 0.35rem; font-size: var(--step--1); }
+.comm__row { display: grid; grid-template-columns: minmax(6.5rem, 9rem) minmax(0, 1fr) 4.6rem; gap: 0.5rem; align-items: center; }
+.comm__name { color: var(--muted); line-height: 1.25; }
+.comm__plot { position: relative; display: block; }
+.comm__track { display: block; background: var(--surface); height: 0.9rem; position: relative; }
+.comm__bar { display: block; height: 100%; }
+.comm__bar--hi { background: var(--accent); }
+.comm__bar--lo { background: #9A9A93; }
+.comm__ci { display: block; position: relative; height: 0.6rem; }
+.comm__ci-line { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: var(--text); }
+.comm__ci-line::before, .comm__ci-line::after { content: ""; position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text); }
+.comm__ci-line::before { left: 0; }
+.comm__ci-line::after { right: 0; }
+.comm__ref { position: absolute; top: -0.2rem; bottom: -0.1rem; border-left: 1px dashed var(--text); }
+.comm__n { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+.comm__axis { height: 1rem; color: var(--muted); }
+.comm__axis span { position: absolute; top: 0; transform: translateX(-50%); }
+.comm__axis span:first-child { transform: none; }
+.comm-chart .chart__table { font-size: var(--step--1); table-layout: auto; }
+.comm-chart .chart__table th, .comm-chart .chart__table td { padding: 0.35rem 0.35rem; overflow-wrap: anywhere; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.comm-chart .chart__table { min-width: 30rem; }
+/* Text-only card image (no photo or placeholder) */
+.card__media--text {
+  display: flex; align-items: center; justify-content: center;
+  padding: var(--space-m);
+  background: var(--surface);
+  font-family: var(--font-serif); font-size: var(--step-2); color: var(--text);
+  text-align: center;
+}
+
+/* Essay: comfortable reading width and serif headings are inherited from the site */
+.essay p { font-size: 1.05rem; line-height: 1.7; }
+.essay__source { margin-top: var(--space-l); font-size: var(--step--1); }
+
+/* BADM 554 project: data model diagram built from HTML boxes */
+.schema-fig { margin: var(--space-m) 0; }
+.schema-fig figcaption { font-weight: 500; margin-bottom: var(--space-s); }
+.schema { display: grid; gap: var(--space-s); }
+.schema__dims { display: grid; gap: var(--space-s); }
+.tbl { border: 1px solid var(--line); background: var(--surface); padding: var(--space-s); margin: 0; }
+.tbl h3 { font-family: var(--font-serif); font-weight: 500; font-size: var(--step-1); line-height: 1.2; margin: 0 0 0.25rem; }
+.tbl__meta { font-size: var(--step--1); color: var(--muted); margin: 0.25rem 0 0; max-width: none; }
+.tbl__meta code, .schema__join code, .prose code { font-size: 1em; background: var(--bg); padding: 0 0.2em; }
+.tbl--fact { border-color: var(--accent); }
+.tbl--aside { border-style: dashed; background: var(--bg); }
+.schema__join { font-size: var(--step--1); color: var(--muted); text-align: center; margin: 0; max-width: none; }
+.bars--values .bars__row--value { grid-template-columns: minmax(6.5rem, 9rem) minmax(0, 1fr) 3.25rem; }
+.bars__val { text-align: right; font-variant-numeric: tabular-nums; }
+@media (min-width: 641px) {
+  .schema__dims { grid-template-columns: 1fr 1fr; }
+}
+code { font-family: inherit; font-size: 1em; }
