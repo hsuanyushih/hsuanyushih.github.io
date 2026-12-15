@@ -498,3 +498,12 @@ main { display: block; }
   .hero__row { position: relative; display: block; }
   .hero__row .button-outline { position: absolute; right: 0; bottom: 0.4rem; }
 }
+
+/* Photography project: full-width photos, never cropped */
+.photo-series { display: grid; gap: var(--space-l); margin: var(--space-l) 0; }
+.photo { margin: 0; }
+.photo img { width: 100%; height: auto; background: var(--surface); }
+.photo figcaption { font-size: var(--step--1); color: var(--muted); margin-top: var(--space-xs); }
+@media (min-width: 641px) {
+  .photo-series { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-l) var(--space-m); }
+}

@@ -223,3 +223,22 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 - Check the campus-premium images against the live site.
 
 **Photo credit:** the owner confirmed the cover photo is their own. No credit line is needed.
+
+### Round 4: Photography project (branch photo-v1)
+
+**Request:** Add a photography series as project slot 4 (was "Design project"), category Photography, with Photography in the work-page filters. Strip metadata from the three photos, export them at 2000px and 900px, and keep the total under about 1.5 MB.
+
+**What I did**
+- Exported three JPEGs from the owner's own photos at 2000px and 900px long edge, quality 82, with no EXIF, GPS or XMP metadata. The colour profile is kept. Total image weight is about 1.15 MB.
+- New page work/project-4.html, "Held up to the place": one-line summary, a short intro in the owner's voice (draft, to be reworded), and three photos with place, month and year captions. Photos are never cropped. On desktop two sit side by side and the third sits on its own row; on phones they stack one per row.
+- work.html: the Design filter is replaced by Photography, and card 4 is now the Photography card with the market photo as its image.
+- project-3.html: the next-project link now points to "Held up to the place".
+- style.css: a small `.photo-series` block at the end of the file.
+
+**What I checked**
+- Screenshots at 375px and 1280px: no horizontal scroll, no text under 14px, every image has alt text, the next-project chain resolves (project 3 to 4 to 5).
+- Metadata: re-read the exported files and found no EXIF, GPS or XMP tags.
+
+**Still open**
+- The Design filter is removed, since no project is in that category now. Re-add it if a design project comes back.
+- The intro sentence is a draft in the owner's voice and should be checked.
