@@ -437,3 +437,11 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 - Alt text: "Introduction slide: which factors decide young adults' choice of streaming platform: content, price, ease of use and recommendations".
 - The deck PDF is not in the repo.
 - Checked at 375px and 1280px on the work page and the project page: no horizontal scroll, no text under 14px. Both slide images load (checked in the browser).
+
+### Round 15: Git-history diagram as the essay cover (branch cover-essay)
+
+- The diagram is saved as assets/img/agent-card-900.jpg (900 × 675, the work-page card, shown whole in the 4:3 card) and assets/img/agent-card-1600.jpg (1600 × 1200, the essay's top image, uncropped).
+- The source image is only 900 px wide, so the 1600 px file is an enlargement; it adds no detail. A larger original would be sharper.
+- Metadata: none in either file.
+- The caption's counts were checked against the repository: 14 merged pull requests, 71 commits, first commit 11 December and last 15 December 2026.
+- Alt text as supplied. Checked at 375px and 1280px: no horizontal scroll, no text under 14px, both images load.
