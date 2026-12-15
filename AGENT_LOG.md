@@ -533,3 +533,10 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 - Alt text: "Test AUC by model: Logistic Regression 0.756, Bipartite-GraphSAGE 0.780, Random Forest 0.852, XGBoost 0.867, HGT 0.886".
 - Cover contrast: the HGT title on phones measured 3.93:1 with the new image. The featured titles now have the wider soft shadow used on "See all projects", and the lowest value is 4.50:1 (phones, at one scroll position).
 - Checks at 375px and 1280px on the home and work pages: all images load, no failed requests, no horizontal scroll, no text under 14px.
+
+### Round 23: real 1600 × 1000 HGT chart (branch hgt-v3)
+
+- The 1600px HGT image is now the original 1600 × 1000 file (assets/img/featured-hgt-v3-1600.jpg), with the new name under the naming rule. The upscaled featured-hgt-v2.jpg is deleted.
+- srcset on the home and work pages: 960w → featured-hgt-v2-960.jpg (unchanged), 1600w → featured-hgt-v3-1600.jpg.
+- Campus premium card image: no change, by decision. It is a real screenshot of the site, and its own fonts and colours are part of showing it as it is.
+- Checks at 375px and 1280px on the home and work pages: all images load, no failed requests, no horizontal scroll, no text under 14px.
