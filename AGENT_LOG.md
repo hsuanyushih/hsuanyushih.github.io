@@ -561,3 +561,13 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 - Next-project links changed on three pages: work/project-3.html → project-5.html, work/project-4.html → project-1.html, work/project-8.html → project-4.html. The chain is now 1 → 2 → 3 → 5 → 6 → 7 → 8 → 4 → 1. Each label matches its target's title.
 - File names are unchanged, including work/project-4.html. The home page is unchanged.
 - Checks at 375px and 1280px: all eight next-project labels match their targets, the Photography filter shows only its card, "All" shows eight cards, no horizontal scroll, no text under 14px, no failed requests. Images in the grid are lazy-loaded and all load on scroll.
+
+### Round 27: four more photos on "Held up to the place" (branch photo-four-more)
+
+- Four new photos, EXIF/GPS stripped, with new file names: photo-seligman-truck, photo-antelope-canyon, photo-daruma-taiwan-map, photo-daruma-victory, each at 2000px tall and 900px tall (-2000.jpg / -900.jpg).
+- Seligman truck: the stranger's head in the bottom-right corner is cropped out (the crop keeps x 0–888 of 1125 px). The flag is cut at the right edge of the crop.
+- Order on the page, newest trip first: Seligman, Antelope Canyon, Katsuo-ji ×2, Namba Yasaka Shrine, Melbourne, Hallstatt.
+- Captions are place, month and year only. Alt text names the subject and place.
+- Project meta Year changed to 2024–2026 and the meta description lists Arizona, Osaka, Melbourne, Hallstatt. The project title is unchanged.
+- Work-page card description: "Arizona, Osaka, Melbourne, Hallstatt". The card image is unchanged.
+- Checks at 375px and 1280px: all seven photos load, none cropped on the page (each displayed ratio equals its file ratio), no horizontal scroll, no text under 14px, no failed requests.
