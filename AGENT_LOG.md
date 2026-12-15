@@ -224,6 +224,21 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 
 **Photo credit:** the owner confirmed the cover photo is their own. No credit line is needed.
 
+### Round 3, HGT page: why it matters, limits and next steps
+
+**Request:** Fill in "What I would do next", strengthen "Limits", and add a short "Why it matters for brands" section, paraphrased in first person from the thesis Chapter 5 (sections 5.3–5.5). The PDF is not committed.
+
+**What I did**
+- Added "Why it matters for brands" (three sentences) before Limits.
+- Replaced the Limits list with seven one-line items: popularity bias, static snapshot, brand mentions from titles and descriptions only, keyword-based labels, missing edges treated as negatives, cold start, and scope.
+- Replaced the placeholder with three next steps: transcribing audio to catch spoken sponsorships, adding timestamps for recent trends and emerging creators, and re-ranking for diversity.
+
+**What I checked**
+- The sentences were written from the text the owner supplied. The thesis itself is not in this session, so I did not check them against Chapter 5 directly.
+- 375px and 1280px: no horizontal scroll, no text under 14px, no images added.
+
+**Still open**
+- Check the wording against thesis Chapter 5 before merging.
 ### Round 4: Photography project (branch photo-v1)
 
 **Request:** Add a photography series as project slot 4 (was "Design project"), category Photography, with Photography in the work-page filters. Strip metadata from the three photos, export them at 2000px and 900px, and keep the total under about 1.5 MB.
