@@ -309,6 +309,39 @@ main { display: block; }
 .project-meta dt { font-size: var(--step--1); color: var(--muted); }
 .project-meta dd { margin: 0; }
 
+/* Project pages, 960px and wider: the body is the left column and the meta is a
+   sticky sidebar on the right. The page header is laid out as part of the grid
+   (display: contents), so the title and sidebar start on the same line.
+   Below 960px nothing changes: the meta sits under the lead, as before. */
+@media (min-width: 960px) {
+  .project-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 230px;
+    column-gap: 3.5rem;
+    padding-top: clamp(3rem, 2rem + 5vw, 6rem);
+  }
+  .project-layout > .page-intro { display: contents; }
+  .project-layout .back-link { grid-column: 1; align-self: start; }
+  .project-layout .page-intro h1,
+  .project-layout .page-intro .lead { grid-column: 1; min-width: 0; }
+  .project-side {
+    grid-column: 2;
+    grid-row: 2 / span 3;   /* title, lead and body rows, so the sticky range covers the whole article */
+    align-self: start;
+    position: sticky;
+    top: 2rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-m);
+    margin: 0;
+    padding: 0 0 0 var(--space-m);
+    border-top: 0;
+    border-left: 1px solid var(--line);
+    max-width: none;
+  }
+  .project-body { grid-column: 1; min-width: 0; }
+}
+
 .project-hero {
   margin-block: var(--space-l) var(--space-xl);
 }
