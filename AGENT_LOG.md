@@ -548,3 +548,9 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 - The grain crop had a blank right third where the stat boxes were removed, so it was not kept.
 - Alt text: the full-slide descriptions. The project pages still use the original full slides (deck-grain-p2-*, deck-streaming-p2-*).
 - Checks at 375px and 1280px on the work page: both slides load, no failed requests, no horizontal scroll, no text under 14px.
+
+### Round 25: Live site and Source on separate lines (branch links-two-lines)
+
+- Campus premium page (work/project-3.html): "Live site" and "Source" are now two paragraphs, each with a muted label, instead of one sentence.
+- Other project pages: no other page has this link pair in one sentence. Their "Source" mentions are a section heading and the site footer, so they are unchanged.
+- Checked at 375px and 1280px: the two lines are separate, the labels are muted (#6A6A64), no horizontal scroll, no text under 14px.
