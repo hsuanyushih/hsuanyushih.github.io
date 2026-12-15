@@ -277,3 +277,26 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 
 **Still open**
 - The LinkedIn source line links to the profile, not the post. Add the post URL if you want to link it.
+
+### Round 7: Dreaddit interval fix, BADM 554 project in slot 5 (branch badm554-v1)
+
+**Request:** Correct the almost homeless lower bound to 49.7% and merge PR #7. Replace project slot 5 ("Code project") with the BADM 554 final, "Where does U.S. grain move?", Data category, using the team deck as source without committing it or screenshots of it.
+
+**Dreaddit (PR #7, merged)**
+- Almost homeless lower bound is 49.7% in the table and the chart (the interval line position and width were recomputed to match).
+- PR #7 had conflicts with main after PR #6. They were in appended sections of AGENT_LOG.md and style.css; both sides were kept.
+
+**What I did**
+- work/project-5.html: rewritten for the BADM 554 project. It has the question, team and role (no teammates named), a data model in HTML boxes (dim_state, dim_commodity, fact_state_year_commodity, fact_water_unassigned, with the water table marked as kept out of state totals), the reconciliation notes, the failed row-count check (52 to 50 states, 104 to 100 rows) and its fix, the 2022 results as a table and a horizontal bar chart, the takeaway, the AI-use line and sources.
+- work.html: card 5 is a text-only card (no placeholder image), titled and described as in the summary.
+- project-4.html: next-project link now reads "Where does U.S. grain move?".
+- style.css: data-model box styles, and a value column for the results bars. Inline code in the diagram is set to the site's text size.
+
+**What I checked**
+- Results arithmetic: the 81% and 42% shares of 80.4 Mt, and 85% of $23.1 billion, match the figures given.
+- Screenshots at 375px and 1280px: no page horizontal scroll, no text under 14px, alt text on every image (no image added on this page), internal links resolve.
+- Only HTML, CSS and this log were committed. The team deck, its screenshots and the team's names are not in the repo.
+
+**Assumptions to confirm**
+- "Year 2026" in the project meta, and "2022" for the results year as given.
+- Tools listed as "BigQuery" only (taken from the AI-use line).
