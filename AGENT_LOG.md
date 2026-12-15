@@ -300,3 +300,22 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 **Assumptions to confirm**
 - "Year 2026" in the project meta, and "2022" for the results year as given.
 - Tools listed as "BigQuery" only (taken from the AI-use line).
+
+### Round 8: ESL 510 streaming research in slot 6 (branch streaming-v1)
+
+**Request:** Replace project slot 6 ("Making project one") with the ESL 510 research presentation, "What drives the choice of streaming platform?", Data category. Source: the team deck, not committed. No teammates named.
+
+**What I did**
+- work/project-6.html: rewritten. It has the question, method (Google Form, 10 questions, 29 participants and their age bands), the average-ranking results as a table and a horizontal bar chart (scale 0 to 5), the other findings, the discussion on ads, cancellations, age and recommendations, the takeaway, the limits (small convenience sample; the age comparison rests on groups of 11 and 18), the AI-use line and sources.
+- work.html: card 6 is a text-only card in the Data category, with no placeholder image. The "Making" filter still has project 7.
+- project-5.html: next-project link now reads "What drives the choice of streaming platform?".
+- style.css: no new rules; the existing chart classes are reused.
+- I kept the category as Data and did not add a Research filter.
+
+**What I checked**
+- Compared every number with the team deck: age bands (3, 15, 5, 6, total 29), ranking averages, Netflix (about 2 in 3), 72%, 69%, ads (48.3%, 31%, 13.8%), cancellations, 73% vs 33%, 62%. They match. The bar widths are value / 5.
+- Screenshots at 375px and 1280px: no horizontal scroll, no text under 14px, alt text on every image (no image added on this page), and the next-project links resolve.
+- The deck (PDF) and its slide images are not in the repo. Team members are not named.
+
+**Still open**
+- The "Limits" items and the AI-use line follow your wording.
