@@ -445,3 +445,17 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 - Metadata: none in either file.
 - The caption's counts were checked against the repository: 14 merged pull requests, 71 commits, first commit 11 December and last 15 December 2026.
 - Alt text as supplied. Checked at 375px and 1280px: no horizontal scroll, no text under 14px, both images load.
+
+### Round 16: full-height fixed cover photo (branch cover-full)
+
+- The cover now runs from the top of the page to 6rem below "See all projects", which is 100px above the cover's bottom edge when measured from the link's own box (96px below its paragraph). "Get in touch" and the footer are on the light background.
+- The wide featured card and "See all projects" moved inside the cover.
+- Fixed photo: the photo is a `position: fixed` layer (`.cover__photo`) inside the cover, and the cover has `clip-path: inset(0)`, so the photo stays still while the content scrolls and stops at the cover's bottom edge. `background-attachment: fixed` is not used, because iOS Safari ignores it.
+- Text on the photo (featured titles, descriptions, "See all projects") is white with the subline's soft shadow. "See all projects" also has a wider soft shadow, because a single bright sparkle behind it failed 4.5:1 at one scroll position.
+- Overlay: 0.4 → 0.46 on desktop (phones were already 0.46). An overlay of 0.5 was tried and was not enough for that link on its own.
+- HGT card crop: the featured images are no longer forced into a fixed-height box. Each image keeps its own proportions, so the whole chart shows at every width. Measured at 1280 and 375: displayed ratio equals the natural ratio for the HGT, Campus premium and Dreaddit images.
+- Contrast measured with text hidden (text-shadows kept), 95th-percentile method, at 8 scroll positions per width. Worst case:
+  - 1280: headline 5.24, nav 9.57, subline 5.52, button 7.47, featured titles 5.21–5.96, descriptions 5.58, "See all projects" 4.54 (need 4.5 for links, 3 for the headline).
+  - 375: headline 5.43, nav 8.02, subline 5.52, button 8.73, featured titles 4.56–6.07, descriptions 5.60, "See all projects" 6.04.
+- Checked at 375px and 1280px: no horizontal scroll; no text under 14px; the photo layer is `position: fixed` and covers the viewport.
+- Note: the cover photo is 676 px wide, so on wide screens it is enlarged and softer. This was already true before this round; a fixed full-screen photo makes it more visible.
