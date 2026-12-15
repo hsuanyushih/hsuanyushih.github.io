@@ -459,3 +459,18 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
   - 375: headline 5.43, nav 8.02, subline 5.52, button 8.73, featured titles 4.56–6.07, descriptions 5.60, "See all projects" 6.04.
 - Checked at 375px and 1280px: no horizontal scroll; no text under 14px; the photo layer is `position: fixed` and covers the viewport.
 - Note: the cover photo is 676 px wide, so on wide screens it is enlarged and softer. This was already true before this round; a fixed full-screen photo makes it more visible.
+
+### Round 17: 16:10 card images, no frames, card-only slide crops (branch cards-v2)
+
+- Card image boxes are 16:10 on the work page and the home featured cards. The box takes the page background (`--bg`), so there is no surface colour, border or padding around images.
+- Charts and slides use `object-fit: contain`; photos and the essay diagram use `cover`. Measured at 375px and 1280px: every chart shows whole, and no image is cropped.
+- Phones keep the mobile chart versions (HGT, Campus premium) at their own proportion, so the labels stay readable. The wide Dreaddit card keeps its strip proportion (4.8:1), since a 16:10 box would be mostly empty.
+- Slide cards (work page only; project pages keep the full slide):
+  - Grain card: the slide title (full width) above the bar chart and its note. The question line and the stat boxes are left out.
+  - Streaming card: the research-question box and the four factor tiles. The intro paragraph is left out, so the canvas has an empty area where it was.
+  - Both are 16:10 with the slide's white changed to the page background, exported at 1600 × 1000 and 900 × 563.
+- Agent essay: the 16:10 diagram is saved as agent-card-1600.jpg (1600 × 1000) and agent-card-960.jpg (960 × 600), used as the work card and at the top of the essay. Alt text as supplied. Metadata: none.
+- Gies card: 16:10 crop of the full photo (gies-full-900.jpg), with `cover`.
+- Home cover: the featured images are 16:10 at desktop widths. Text on the photo is measured again at eight scroll positions per width. "See all projects" on desktop needed one more soft shadow layer to pass 4.5:1 (lowest value now 4.70).
+- Removed unused files: agent-card-900.jpg and gies-card-900.jpg.
+- Checked at 375px and 1280px on index, work, about and projects 5–7: no horizontal scroll, no text under 14px, each card image loads.
