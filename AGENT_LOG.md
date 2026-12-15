@@ -509,3 +509,14 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 - At least 2rem between the image and the card title (measured: 32px at 375px and 1280px).
 - Phones still use the 750 × 470 mobile version (`featured-dreaddit-mobile.jpg`). The 1600 × 330 strip would be too small to read at 331px.
 - Checks at 375px and 1280px: no horizontal scroll, no text under 14px, and the cover's text contrast still passes at every scroll position (lowest: title 4.57, See all projects 5.09).
+
+### Round 21: new phone version of the wide Dreaddit chart (branch dreaddit-mobile-v2)
+
+- assets/img/featured-dreaddit-mobile.jpg is replaced by the new chart image (900 × 600), which has no padding, frame or grey tracks, and uses Cormorant Garamond for its title. The old 750 × 470 file had grey tracks and a fallback serif.
+- Used on the home wide card (phone source) and the work-page Dreaddit card. Both now give width 900 and height 600 and the same alt text as the wide version. object-fit: contain on the work card; no crop.
+- Audit of the other chart images (not changed in this round):
+  - featured-hgt-wide.jpg and featured-hgt-mobile.jpg: fallback serif title and grey tracks behind the bars. Both need replacing.
+  - featured-cp-wide.jpg: a screenshot of the Campus premium site, not a chart image; its title is the site's own serif. Its bars are not on a track.
+  - featured-dreaddit-wide.jpg: no fallback serif, no tracks (round 20).
+  - deck-grain-p2 and deck-streaming-p2 (team slides, used on the grain and streaming project pages): the team's own fonts, no grey tracks.
+- Checked at 375px on the home and work pages: no horizontal scroll and no text under 14px.
