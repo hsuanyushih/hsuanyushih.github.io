@@ -260,3 +260,20 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 
 **Still open**
 - The almost homeless lower bound (49.7 vs 49.8) should be confirmed against the source.
+### Round 5: photography page trimmed, essay added (branch content-v3)
+
+**Request:** Photography page: places only, no intro or summary, shorter alt text. Essay in slot 8, "Why Gies", with the owner's LinkedIn text as the body, a source line, and no placeholder image.
+
+**What I did**
+- work/project-4.html: removed the summary and intro paragraph. Captions are unchanged. Alt text is now the photo's subject plus the place. The page description is now "Photography: Osaka, Hallstatt, Melbourne."
+- work.html: photography card description is "Osaka, Hallstatt, Melbourne". Slot 8 is now the "Why Gies" card, with a text-only card image (serif words on the surface colour, no placeholder box).
+- work/project-8.html: rewritten as the essay. The body is the owner's text, unchanged, with no hashtags, emoji or tag. "my thesis" links to work/project-1.html. The last line reads "Originally posted on LinkedIn, November 2026.", with LinkedIn linking to the owner's profile, since the post's own URL is not known.
+- work/project-7.html: the next-project link now reads "Why Gies".
+- style.css: a text-card style and essay paragraph sizing.
+
+**What I checked**
+- The body text was checked against the request. No typos were found, so no words were changed.
+- Screenshots at 375px and 1280px: no horizontal scroll, no text under 14px, alt text on every image, next-project links resolve.
+
+**Still open**
+- The LinkedIn source line links to the profile, not the post. Add the post URL if you want to link it.
