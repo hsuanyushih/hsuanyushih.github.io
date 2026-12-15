@@ -394,3 +394,22 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 - style.css: removed the unused .todo and .todo-figure rules with their comments, and the placeholder wording in two comments. No HTML page uses those classes.
 - Checked at 375px and 1280px on work, project 7, home and About after the change: no horizontal scroll, no text under 14px, alt text on every image.
 - Merged PR #11 into main after review.
+
+### Round 13: heavier type across the site (branch type-weight)
+
+**What I did**
+- Fonts: every page (11 HTML files) uses one Google Fonts link: Cormorant Garamond 400, 500, 600 (roman) and 400 italic; Inter 400 and 500. index.html previously also requested Cormorant 300, which no text uses now, so it is dropped. Google's CSS responds with 200, and every font file it lists responds with 200.
+- Cover (index.html): headline 500 (was 300); name 600; cover nav links, subline and "See my work" button 500.
+- Shared stylesheet: body text Inter 500; headings h1, h2, h3, card titles, the Next project link, the Work page title and the contact heading 600; nav links 500; table headers 500 (the browser default made them bold); filter buttons and the outline button 500.
+- The light-page site name was already 600 and is unchanged.
+- No font sizes were changed.
+
+**Checks**
+- Rendered weights: 702 text elements measured on all 11 pages. Every element has the weight set above; the cover headline is 500 as intended.
+- No horizontal scroll at 375px or 1280px on any page; no text under 14px.
+- Cover headline: 3 lines at 1280px.
+- Cover contrast, with text hidden and the 95th-percentile method (white text):
+  - 1280px: headline 4.70 (need 3), subline 4.97, button 7.82 (measured inside its border), name 8.70, nav 8.88 (need 4.5 for small text)
+  - 375px: headline 5.50, subline 5.12, button 9.02, name 9.62, nav 7.68
+  All pass. The button value first came out at 4.57 because the 1px white border was included; excluding it gives 7.82.
+- Screenshots at 375px and 1280px of the home page, About and project 1 were reviewed; long text reads comfortably at the heavier weight.
