@@ -413,3 +413,9 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
   - 375px: headline 5.50, subline 5.12, button 9.02, name 9.62, nav 7.68
   All pass. The button value first came out at 4.57 because the 1px white border was included; excluding it gives 7.82.
 - Screenshots at 375px and 1280px of the home page, About and project 1 were reviewed; long text reads comfortably at the heavier weight.
+
+### Round 13 addendum: space below project meta (branch type-weight)
+
+- style.css: 1.5rem below the project meta block (Category, Year, Type, Role, Tools) on all project pages, so the team-project note no longer sits against a wrapped "Tools" row on the Dreaddit page. Measured gap on the Dreaddit page at 375px: 24px.
+- Layout re-checked on all pages at 375px and 1280px: no horizontal scroll, no text under 14px.
+- Merged PR #13 into main after review.

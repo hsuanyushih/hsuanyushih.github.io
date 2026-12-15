@@ -295,6 +295,7 @@ main { display: block; }
   grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
   gap: var(--space-s) var(--space-m);
   margin: var(--space-l) 0 0;
+  margin-bottom: 1.5rem;
   padding-top: var(--space-m);
   border-top: 1px solid var(--line);
   max-width: 48rem;
