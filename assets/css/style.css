@@ -7,7 +7,7 @@
 :root {
   --overhang: 13rem;
   --bg: #FAFAF8;          /* page background, near white */
-  --surface: #F0EFEB;     /* image placeholders, quiet blocks */
+  --surface: #F0EFEB;     /* quiet blocks behind images */
   --text: #222222;        /* body text, dark grey (not pure black) */
   --muted: #6A6A64;       /* secondary text */
   --line: #E3E2DD;        /* hairlines and borders */
@@ -375,12 +375,6 @@ main { display: block; }
   to { opacity: 1; transform: none; }
 }
 
-/* Marks text still waiting for real content. Remove when replaced. */
-.todo { color: var(--accent); font-style: italic; }
-
-/* Stand-in for a chart that has not been supplied yet. */
-.todo-figure { display: grid; place-items: center; min-height: 12rem; background: var(--surface); color: var(--muted); font-size: var(--step-0); border: 1px dashed var(--line); }
-
 /* Team-project note and simple charts drawn from table values */
 .team-note { color: var(--muted); border-left: 2px solid var(--accent); padding-left: var(--space-s); }
 .chart { margin: var(--space-m) 0; }
@@ -531,7 +525,7 @@ main { display: block; }
 .comm-chart .chart__table th, .comm-chart .chart__table td { padding: 0.35rem 0.35rem; overflow-wrap: anywhere; }
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .comm-chart .chart__table { min-width: 30rem; }
-/* Text-only card image (no photo or placeholder) */
+/* Text-only card image */
 .card__media--text {
   display: flex; align-items: center; justify-content: center;
   padding: var(--space-m);

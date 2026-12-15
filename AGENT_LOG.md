@@ -388,3 +388,9 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 **What I checked**
 - Screenshots of the work grid at 1280px; the Dreaddit card is readable.
 - At 375px and 1280px on work, HGT, project 6, project 7 and home: no horizontal scroll, no text under 14px, alt text on every image, and all local image and link references exist.
+
+### Round 11 addendum: CSS cleanup before merge (branch final-cleanup)
+
+- style.css: removed the unused .todo and .todo-figure rules with their comments, and the placeholder wording in two comments. No HTML page uses those classes.
+- Checked at 375px and 1280px on work, project 7, home and About after the change: no horizontal scroll, no text under 14px, alt text on every image.
+- Merged PR #11 into main after review.
