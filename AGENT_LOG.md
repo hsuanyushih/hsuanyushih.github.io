@@ -500,3 +500,12 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 - Below 960px nothing changes: the meta sits under the lead, as before.
 - Markup: each page's header and body share one wrapper (`project-layout`); the meta list has the class `project-side`. The About and Work pages are not changed.
 - Checked at 375px, 960px, 1280px and 1600px on all eight pages: no horizontal scroll, no text under 14px, no overlap between the sidebar and the body, and the sidebar top matches the title top (0px difference). The sidebar sticks at 32px when scrolled (checked at 1280px).
+
+### Round 20: wide Dreaddit card image and title spacing (branch dreaddit-wide-v2)
+
+- The home page's wide Dreaddit card now uses the new chart: assets/img/featured-dreaddit-wide.jpg (1600 × 330) and assets/img/featured-dreaddit-wide-960.jpg (960 × 198), with srcset and sizes. The 960 version is the 1600 image resized with Lanczos; no other change.
+- No padding, border or background around the image. object-fit is not needed, since the image is shown at its own proportion.
+- Alt text: "Per 1,000 segments, Model B flags 414 of 516 stressed segments; the same number picked at random catches 282".
+- At least 2rem between the image and the card title (measured: 32px at 375px and 1280px).
+- Phones still use the 750 × 470 mobile version (`featured-dreaddit-mobile.jpg`). The 1600 × 330 strip would be too small to read at 331px.
+- Checks at 375px and 1280px: no horizontal scroll, no text under 14px, and the cover's text contrast still passes at every scroll position (lowest: title 4.57, See all projects 5.09).
