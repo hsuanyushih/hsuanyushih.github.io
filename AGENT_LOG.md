@@ -319,3 +319,18 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 
 **Still open**
 - The "Limits" items and the AI-use line follow your wording.
+
+### Round 9: About page, Outside of work (branch about-v2)
+
+**Request:** Replace the "Outside of work" placeholder with the owner's text, linking "photo series" to work/project-4.html. If "What I'm learning now" still has placeholders, replace it with the four bullet points supplied.
+
+**What I did**
+- about.html: the "Outside of work" placeholder is replaced with the owner's text. "photo series" links to work/project-4.html.
+- about.html: "What I'm learning now" was not changed. It is written paragraph text, not a placeholder, so the condition in the request was not met. The four bullets were not added.
+
+**What I checked**
+- Screenshots at 375px and 1280px: no horizontal scroll, no text under 14px, alt text on every image, and the photo-series link resolves.
+
+**Still open**
+- "What I'm learning now" is still the paragraph. Ask if the four bullets should replace it.
+- The portrait is still the placeholder image, with alt text saying it is to be replaced.
