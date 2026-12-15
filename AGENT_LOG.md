@@ -540,3 +540,11 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 - srcset on the home and work pages: 960w → featured-hgt-v2-960.jpg (unchanged), 1600w → featured-hgt-v3-1600.jpg.
 - Campus premium card image: no change, by decision. It is a real screenshot of the site, and its own fonts and colours are part of showing it as it is.
 - Checks at 375px and 1280px on the home and work pages: all images load, no failed requests, no horizontal scroll, no text under 14px.
+
+### Round 24: full slides on the grain and streaming cards (branch slide-cards-full)
+
+- The crops are removed. Both work-page cards show the whole page 2 slide, with object-fit: contain in the 16:10 box. The slide's white background is changed to the page background (#FAFAF8), so there is no visible frame.
+- New files, under the naming rule: deck-grain-p2-full-v2-900.jpg / -1600.jpg and deck-streaming-p2-full-v2-900.jpg / -1600.jpg (1600 × 900, 900 × 506). Deleted: card-grain-900/1600.jpg and card-streaming-900/1600.jpg.
+- The grain crop had a blank right third where the stat boxes were removed, so it was not kept.
+- Alt text: the full-slide descriptions. The project pages still use the original full slides (deck-grain-p2-*, deck-streaming-p2-*).
+- Checks at 375px and 1280px on the work page: both slides load, no failed requests, no horizontal scroll, no text under 14px.
