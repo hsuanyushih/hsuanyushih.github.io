@@ -394,3 +394,14 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 - style.css: removed the unused .todo and .todo-figure rules with their comments, and the placeholder wording in two comments. No HTML page uses those classes.
 - Checked at 375px and 1280px on work, project 7, home and About after the change: no horizontal scroll, no text under 14px, alt text on every image.
 - Merged PR #11 into main after review.
+
+### Round 12: cover images for the grain and Gies projects (branch covers-v1)
+
+**What I did**
+- Project 5 (Where does U.S. grain move?): page 2 of the team deck is rendered as an image at 1600px and 900px wide, JPEG quality 90. It is the card image on the work page and the top image of the project page. The alt text gives the 2022 port values. The deck PDF is not in the repo. Page 2 contains no team members' names, checked in the PDF text and in the rendered image.
+- Project 8 (Why Gies): the photo of the owner in front of the Gies College of Business sign is exported with all metadata removed, at 1600px and 900px long edge. The essay page shows it whole above the first paragraph, using srcset. The card uses a separate 4:3 crop (900 × 675) that keeps the sign and the owner in frame. Alt text: "Hsuan-Yu Shih in front of the Gies College of Business sign".
+
+**What I checked**
+- Metadata: no EXIF or GPS tags in any exported JPEG.
+- Screenshots at 375px and 1280px on the work page and both project pages: no horizontal scroll, no text under 14px, alt text on every image, and all local references exist.
+- Rendered page 2 viewed at 900px: no names.

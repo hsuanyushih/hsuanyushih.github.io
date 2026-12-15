@@ -559,3 +559,7 @@ code { font-family: inherit; font-size: 1em; }
 
 /* Work cards that show a whole chart or screenshot, not a crop */
 .card__media--fit img { width: 100%; height: 100%; object-fit: contain; }
+
+/* Cover images on the grain project and the Gies essay */
+.essay-hero { margin: var(--space-m) 0 var(--space-l); }
+.essay-hero img { width: 100%; height: auto; background: var(--surface); }
