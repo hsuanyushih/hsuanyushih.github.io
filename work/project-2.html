@@ -85,10 +85,10 @@
               </tbody>
             </table>
             <div class="bars" aria-hidden="true">
-              <div class="bars__row bars__row--pair"><span>Accuracy</span><span class="bars__track"><span class="bars__bar bars__bar--a" style="width:74.3%"></span></span><span class="bars__track"><span class="bars__bar bars__bar--b" style="width:76.5%"></span></span></div>
-              <div class="bars__row bars__row--pair"><span>Precision</span><span class="bars__track"><span class="bars__bar bars__bar--a" style="width:73.2%"></span></span><span class="bars__track"><span class="bars__bar bars__bar--b" style="width:75.7%"></span></span></div>
-              <div class="bars__row bars__row--pair"><span>Recall</span><span class="bars__track"><span class="bars__bar bars__bar--a" style="width:79.1%"></span></span><span class="bars__track"><span class="bars__bar bars__bar--b" style="width:80.2%"></span></span></div>
-              <div class="bars__row bars__row--pair"><span>F1</span><span class="bars__track"><span class="bars__bar bars__bar--a" style="width:76.0%"></span></span><span class="bars__track"><span class="bars__bar bars__bar--b" style="width:77.9%"></span></span></div>
+              <div class="bars__row bars__row--pair"><span>Accuracy</span><span class="bars__cell"><span class="bars__track"><span class="bars__bar bars__bar--a" style="width:74.3%"></span></span><span class="bars__val">74.3%</span></span><span class="bars__cell"><span class="bars__track"><span class="bars__bar bars__bar--b" style="width:76.5%"></span></span><span class="bars__val">76.5%</span></span></div>
+              <div class="bars__row bars__row--pair"><span>Precision</span><span class="bars__cell"><span class="bars__track"><span class="bars__bar bars__bar--a" style="width:73.2%"></span></span><span class="bars__val">73.2%</span></span><span class="bars__cell"><span class="bars__track"><span class="bars__bar bars__bar--b" style="width:75.7%"></span></span><span class="bars__val">75.7%</span></span></div>
+              <div class="bars__row bars__row--pair"><span>Recall</span><span class="bars__cell"><span class="bars__track"><span class="bars__bar bars__bar--a" style="width:79.1%"></span></span><span class="bars__val">79.1%</span></span><span class="bars__cell"><span class="bars__track"><span class="bars__bar bars__bar--b" style="width:80.2%"></span></span><span class="bars__val">80.2%</span></span></div>
+              <div class="bars__row bars__row--pair"><span>F1</span><span class="bars__cell"><span class="bars__track"><span class="bars__bar bars__bar--a" style="width:76.0%"></span></span><span class="bars__val">76.0%</span></span><span class="bars__cell"><span class="bars__track"><span class="bars__bar bars__bar--b" style="width:77.9%"></span></span><span class="bars__val">77.9%</span></span></div>
             </div>
             <p class="chart__key"><span class="swatch swatch--a"></span> Model A &nbsp; <span class="swatch swatch--b"></span> Model B</p>
           </figure>
@@ -107,9 +107,9 @@
                 <tr><th scope="row">Same number picked at random</th><td>547</td><td>282 (about 55%)</td></tr>
               </tbody>
             </table>
-            <div class="bars" aria-hidden="true">
-              <div class="bars__row"><span>Model B flags</span><span class="bars__track"><span class="bars__bar bars__bar--b" style="width:80.2%"></span></span></div>
-              <div class="bars__row"><span>Random pick</span><span class="bars__track"><span class="bars__bar bars__bar--a" style="width:54.7%"></span></span></div>
+            <div class="bars bars--values bars--counts" aria-hidden="true">
+              <div class="bars__row bars__row--value"><span>Model B flags</span><span class="bars__track"><span class="bars__bar bars__bar--b" style="width:80.2%"></span></span><span class="bars__val">414 of 516</span></div>
+              <div class="bars__row bars__row--value"><span>Random pick</span><span class="bars__track"><span class="bars__bar bars__bar--a" style="width:54.7%"></span></span><span class="bars__val">282 of 516</span></div>
             </div>
             <p class="chart__key">Bars show the share of the 516 stressed segments in the test set that each approach catches.</p>
           </figure>
@@ -139,103 +139,118 @@
             </table>
             </div>
             <div class="comm" aria-hidden="true">
-              <div class="comm__row">
-                <span class="comm__name">domestic violence</span>
-                <span class="comm__plot">
-                  <span class="comm__track"><span class="comm__bar comm__bar--hi" style="width:80.25%"></span></span>
-                  <span class="comm__ci"><span class="comm__ci-line" style="left:74.12%;width:11.88%"></span></span>
-                  <span class="comm__ref" style="left:65.38%"></span>
-                </span>
-                <span class="comm__n">n&nbsp;=&nbsp;388</span>
-              </div>
-              <div class="comm__row">
-                <span class="comm__name">anxiety</span>
-                <span class="comm__plot">
-                  <span class="comm__track"><span class="comm__bar comm__bar--hi" style="width:80.00%"></span></span>
-                  <span class="comm__ci"><span class="comm__ci-line" style="left:75.25%;width:9.25%"></span></span>
-                  <span class="comm__ref" style="left:65.38%"></span>
-                </span>
-                <span class="comm__n">n&nbsp;=&nbsp;650</span>
-              </div>
-              <div class="comm__row">
-                <span class="comm__name">almost homeless</span>
-                <span class="comm__plot">
-                  <span class="comm__track"><span class="comm__bar comm__bar--hi" style="width:74.50%"></span></span>
-                  <span class="comm__ci"><span class="comm__ci-line" style="left:62.12%;width:23.75%"></span></span>
-                  <span class="comm__ref" style="left:65.38%"></span>
-                </span>
-                <span class="comm__n">n&nbsp;=&nbsp;99</span>
-              </div>
-              <div class="comm__row">
-                <span class="comm__name">PTSD</span>
-                <span class="comm__plot">
-                  <span class="comm__track"><span class="comm__bar comm__bar--hi" style="width:72.75%"></span></span>
-                  <span class="comm__ci"><span class="comm__ci-line" style="left:68.25%;width:9.00%"></span></span>
-                  <span class="comm__ref" style="left:65.38%"></span>
-                </span>
-                <span class="comm__n">n&nbsp;=&nbsp;711</span>
-              </div>
-              <div class="comm__row">
-                <span class="comm__name">stress</span>
-                <span class="comm__plot">
-                  <span class="comm__track"><span class="comm__bar comm__bar--hi" style="width:72.12%"></span></span>
-                  <span class="comm__ci"><span class="comm__ci-line" style="left:58.25%;width:26.75%"></span></span>
-                  <span class="comm__ref" style="left:65.38%"></span>
-                </span>
-                <span class="comm__n">n&nbsp;=&nbsp;78</span>
-              </div>
-              <div class="comm__row">
-                <span class="comm__name">survivors of abuse</span>
-                <span class="comm__plot">
-                  <span class="comm__track"><span class="comm__bar comm__bar--lo" style="width:56.75%"></span></span>
-                  <span class="comm__ci"><span class="comm__ci-line" style="left:50.00%;width:13.62%"></span></span>
-                  <span class="comm__ref" style="left:65.38%"></span>
-                </span>
-                <span class="comm__n">n&nbsp;=&nbsp;315</span>
-              </div>
-              <div class="comm__row">
-                <span class="comm__name">relationships</span>
-                <span class="comm__plot">
-                  <span class="comm__track"><span class="comm__bar comm__bar--lo" style="width:55.25%"></span></span>
-                  <span class="comm__ci"><span class="comm__ci-line" style="left:50.75%;width:9.25%"></span></span>
-                  <span class="comm__ref" style="left:65.38%"></span>
-                </span>
-                <span class="comm__n">n&nbsp;=&nbsp;694</span>
-              </div>
-              <div class="comm__row">
-                <span class="comm__name">food pantry</span>
-                <span class="comm__plot">
-                  <span class="comm__track"><span class="comm__bar comm__bar--lo" style="width:49.38%"></span></span>
-                  <span class="comm__ci"><span class="comm__ci-line" style="left:33.00%;width:35.00%"></span></span>
-                  <span class="comm__ref" style="left:65.38%"></span>
-                </span>
-                <span class="comm__n">n&nbsp;=&nbsp;43</span>
-              </div>
-              <div class="comm__row">
-                <span class="comm__name">homeless</span>
-                <span class="comm__plot">
-                  <span class="comm__track"><span class="comm__bar comm__bar--lo" style="width:46.00%"></span></span>
-                  <span class="comm__ci"><span class="comm__ci-line" style="left:38.38%;width:15.88%"></span></span>
-                  <span class="comm__ref" style="left:65.38%"></span>
-                </span>
-                <span class="comm__n">n&nbsp;=&nbsp;220</span>
-              </div>
-              <div class="comm__row">
-                <span class="comm__name">assistance</span>
-                <span class="comm__plot">
-                  <span class="comm__track"><span class="comm__bar comm__bar--lo" style="width:44.38%"></span></span>
-                  <span class="comm__ci"><span class="comm__ci-line" style="left:38.38%;width:12.38%"></span></span>
-                  <span class="comm__ref" style="left:65.38%"></span>
-                </span>
-                <span class="comm__n">n&nbsp;=&nbsp;355</span>
-              </div>
-              <div class="comm__row comm__row--axis">
-                <span class="comm__name"></span>
-                <span class="comm__plot comm__axis"><span style="left:0">0%</span><span style="left:50.00%">40%</span><span style="left:100.00%">80%</span></span>
-                <span class="comm__n"></span>
-              </div>
-            </div>
-            <p class="chart__key">Accent bars are above the overall 52.3%; grey bars are at or below it. The thin line under each bar is the 95% Wilson interval. The dashed line marks 52.3%. n is the number of segments.</p>
+  <div class="comm__row comm__row--head">
+    <span class="comm__name"></span>
+    <span class="comm__plot"><span class="comm__reflabel" style="left:65.38%">overall 52.3%</span></span>
+    <span class="comm__n"></span>
+  </div>
+  <div class="comm__row">
+    <span class="comm__name">domestic violence</span>
+    <span class="comm__plot">
+      <span class="comm__bar comm__bar--hi" style="width:80.25%"></span>
+      <span class="comm__ci" style="left:74.12%;width:11.88%"></span>
+      <span class="comm__ref" style="left:65.38%"></span>
+      <span class="comm__val" style="left:calc(86.00% + 0.4rem)">64.2%</span>
+    </span>
+    <span class="comm__n">n&nbsp;=&nbsp;388</span>
+  </div>
+  <div class="comm__row">
+    <span class="comm__name">anxiety</span>
+    <span class="comm__plot">
+      <span class="comm__bar comm__bar--hi" style="width:80.00%"></span>
+      <span class="comm__ci" style="left:75.25%;width:9.25%"></span>
+      <span class="comm__ref" style="left:65.38%"></span>
+      <span class="comm__val" style="left:calc(84.50% + 0.4rem)">64.0%</span>
+    </span>
+    <span class="comm__n">n&nbsp;=&nbsp;650</span>
+  </div>
+  <div class="comm__row">
+    <span class="comm__name">almost homeless</span>
+    <span class="comm__plot">
+      <span class="comm__bar comm__bar--hi" style="width:74.50%"></span>
+      <span class="comm__ci" style="left:62.13%;width:23.75%"></span>
+      <span class="comm__ref" style="left:65.38%"></span>
+      <span class="comm__val" style="left:calc(85.88% + 0.4rem)">59.6%</span>
+    </span>
+    <span class="comm__n">n&nbsp;=&nbsp;99</span>
+  </div>
+  <div class="comm__row">
+    <span class="comm__name">PTSD</span>
+    <span class="comm__plot">
+      <span class="comm__bar comm__bar--hi" style="width:72.75%"></span>
+      <span class="comm__ci" style="left:68.25%;width:9.00%"></span>
+      <span class="comm__ref" style="left:65.38%"></span>
+      <span class="comm__val" style="left:calc(77.25% + 0.4rem)">58.2%</span>
+    </span>
+    <span class="comm__n">n&nbsp;=&nbsp;711</span>
+  </div>
+  <div class="comm__row">
+    <span class="comm__name">stress</span>
+    <span class="comm__plot">
+      <span class="comm__bar comm__bar--hi" style="width:72.12%"></span>
+      <span class="comm__ci" style="left:58.25%;width:26.75%"></span>
+      <span class="comm__ref" style="left:65.38%"></span>
+      <span class="comm__val" style="left:calc(85.00% + 0.4rem)">57.7%</span>
+    </span>
+    <span class="comm__n">n&nbsp;=&nbsp;78</span>
+  </div>
+  <div class="comm__row">
+    <span class="comm__name">survivors of abuse</span>
+    <span class="comm__plot">
+      <span class="comm__bar comm__bar--lo" style="width:56.75%"></span>
+      <span class="comm__ci" style="left:50.00%;width:13.62%"></span>
+      <span class="comm__ref" style="left:65.38%"></span>
+      <span class="comm__val" style="left:calc(63.62% + 0.4rem)">45.4%</span>
+    </span>
+    <span class="comm__n">n&nbsp;=&nbsp;315</span>
+  </div>
+  <div class="comm__row">
+    <span class="comm__name">relationships</span>
+    <span class="comm__plot">
+      <span class="comm__bar comm__bar--lo" style="width:55.25%"></span>
+      <span class="comm__ci" style="left:50.75%;width:9.25%"></span>
+      <span class="comm__ref" style="left:65.38%"></span>
+      <span class="comm__val" style="left:calc(60.00% + 0.4rem)">44.2%</span>
+    </span>
+    <span class="comm__n">n&nbsp;=&nbsp;694</span>
+  </div>
+  <div class="comm__row">
+    <span class="comm__name">food pantry</span>
+    <span class="comm__plot">
+      <span class="comm__bar comm__bar--lo" style="width:49.38%"></span>
+      <span class="comm__ci" style="left:33.00%;width:35.00%"></span>
+      <span class="comm__ref" style="left:65.38%"></span>
+      <span class="comm__val" style="left:calc(68.00% + 0.4rem)">39.5%</span>
+    </span>
+    <span class="comm__n">n&nbsp;=&nbsp;43</span>
+  </div>
+  <div class="comm__row">
+    <span class="comm__name">homeless</span>
+    <span class="comm__plot">
+      <span class="comm__bar comm__bar--lo" style="width:46.00%"></span>
+      <span class="comm__ci" style="left:38.38%;width:15.88%"></span>
+      <span class="comm__ref" style="left:65.38%"></span>
+      <span class="comm__val" style="left:calc(54.25% + 0.4rem)">36.8%</span>
+    </span>
+    <span class="comm__n">n&nbsp;=&nbsp;220</span>
+  </div>
+  <div class="comm__row">
+    <span class="comm__name">assistance</span>
+    <span class="comm__plot">
+      <span class="comm__bar comm__bar--lo" style="width:44.38%"></span>
+      <span class="comm__ci" style="left:38.38%;width:12.38%"></span>
+      <span class="comm__ref" style="left:65.38%"></span>
+      <span class="comm__val" style="left:calc(50.75% + 0.4rem)">35.5%</span>
+    </span>
+    <span class="comm__n">n&nbsp;=&nbsp;355</span>
+  </div>
+  <div class="comm__row comm__row--axis">
+    <span class="comm__name"></span>
+    <span class="comm__plot comm__axis"><span style="left:0">0%</span><span style="left:25%">20%</span><span style="left:50%">40%</span><span style="left:75%">60%</span><span class="comm__axis-end" style="left:100%">80%</span></span>
+    <span class="comm__n"></span>
+  </div>
+</div>
+            <p class="chart__key">Lines show 95% Wilson intervals. Small communities (n &lt; 100) have wide intervals.</p>
           </figure>
 
           <p>Stress-labelled text is concentrated in a few communities: domestic violence and anxiety are about 64%, versus 35&ndash;40% in assistance, homeless and food pantry. So review effort should not be spread evenly.</p>

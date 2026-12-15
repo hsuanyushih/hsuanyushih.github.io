@@ -397,7 +397,8 @@ th, td { font-weight: 500; }
 .bars { display: grid; gap: 0.5rem; }
 .bars__row { display: grid; grid-template-columns: minmax(6.5rem, 9rem) 1fr; gap: 0.5rem; align-items: center; font-size: var(--step--1); }
 .bars__row > span:first-child { color: var(--muted); }
-.bars__track { display: block; background: var(--surface); height: 0.9rem; }
+/* No background track: bars sit directly on the page, so length reads from the bar alone */
+.bars__track { display: block; height: 0.9rem; }
 .bars__bar { display: block; height: 100%; }
 .bars__bar--a { background: #9AA7BD; }
 .bars__bar--b { background: var(--accent); }
@@ -406,7 +407,9 @@ th, td { font-weight: 500; }
 .swatch--a { background: #9AA7BD; }
 .swatch--b { background: var(--accent); }
 .sources li { font-size: var(--step-0); }
-.bars__row--pair { grid-template-columns: minmax(6.5rem, 9rem) 1fr 1fr; }
+.bars__row--pair { grid-template-columns: minmax(6.5rem, 9rem) minmax(0, 1fr) minmax(0, 1fr); }
+.bars__cell { display: grid; grid-template-columns: minmax(0, 1fr) 3.25rem; gap: 0.4rem; align-items: center; }
+.bars--values.bars--counts .bars__row--value { grid-template-columns: minmax(6.5rem, 9rem) minmax(0, 1fr) 5.5rem; }
 
 /* Home cover: the photo fills the viewport and stays still while the cover's
    content scrolls over it. The cover runs from the top of the page to 6rem below
@@ -537,24 +540,48 @@ th, td { font-weight: 500; }
 }
 
 /* Community stress-share chart (horizontal bars, 0-80% scale) */
-.comm { display: grid; gap: 0.35rem; font-size: var(--step--1); }
-.comm__row { display: grid; grid-template-columns: minmax(6.5rem, 9rem) minmax(0, 1fr) 4.6rem; gap: 0.5rem; align-items: center; }
+/* Community stress-rate chart. Bars sit directly on the page (no track).
+   The 95% Wilson interval is drawn on the bar, centred on the bar's tip;
+   the value label sits just past the interval's right end. */
+.comm { display: grid; gap: 0.6rem; font-size: var(--step--1); }
+.comm__row { display: grid; grid-template-columns: minmax(6.5rem, 9rem) minmax(0, 1fr) 4.6rem; column-gap: 0.75rem; align-items: center; }
 .comm__name { color: var(--muted); line-height: 1.25; }
-.comm__plot { position: relative; display: block; }
-.comm__track { display: block; background: var(--surface); height: 0.9rem; position: relative; }
-.comm__bar { display: block; height: 100%; }
+.comm__plot { position: relative; display: block; height: 1.25rem; }
+.comm__bar { position: absolute; left: 0; top: 50%; height: 0.9rem; transform: translateY(-50%); }
 .comm__bar--hi { background: var(--accent); }
 .comm__bar--lo { background: #9A9A93; }
-.comm__ci { display: block; position: relative; height: 0.6rem; }
-.comm__ci-line { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: var(--text); }
-.comm__ci-line::before, .comm__ci-line::after { content: ""; position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text); }
-.comm__ci-line::before { left: 0; }
-.comm__ci-line::after { right: 0; }
-.comm__ref { position: absolute; top: -0.2rem; bottom: -0.1rem; border-left: 1px dashed var(--text); }
+/* Interval: a dark line with short end caps, drawn on the bar; a light halo keeps it visible on both the bar and the page */
+.comm__ci { position: absolute; top: 50%; height: 1.05rem; transform: translateY(-50%); filter: drop-shadow(0 0 1px var(--bg)) drop-shadow(0 0 1px var(--bg)); }
+.comm__ci::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px solid var(--text); transform: translateY(-1px); }
+.comm__ci::after { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: 0; border-left: 2px solid var(--text); border-right: 2px solid var(--text); }
+/* Value label just past the interval's right end; its background hides the dashed line behind it */
+.comm__val { position: absolute; top: 50%; transform: translateY(-50%); padding: 0 0.2rem; background: var(--bg); color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* Overall 52.3% line: dashed, label above it */
+.comm__ref { position: absolute; top: -0.3rem; bottom: -0.3rem; border-left: 1px dashed var(--text); }
+.comm__reflabel { position: absolute; bottom: 0; transform: translateX(-50%); white-space: nowrap; color: var(--text); }
+.comm__row--head .comm__plot { height: 1.1rem; }
 .comm__n { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+/* Light vertical gridlines at 0, 20, 40, 60 and 80% (the right edge is the 80% line) */
+.comm__row:not(.comm__row--head):not(.comm__row--axis) .comm__plot {
+  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
+  background-size: 25% 100%;
+  background-repeat: repeat-x;
+  box-shadow: inset -1px 0 0 var(--line);
+}
 .comm__axis { height: 1rem; color: var(--muted); }
 .comm__axis span { position: absolute; top: 0; transform: translateX(-50%); }
 .comm__axis span:first-child { transform: none; }
+.comm__axis .comm__axis-end { transform: translateX(-100%); }
+@media (max-width: 640px) {
+  /* Phones: the name and n share the first line; the plot takes the full width below */
+  .comm__row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.1rem; }
+  .comm__name { grid-column: 1; grid-row: 1; }
+  .comm__n { grid-column: 2; grid-row: 1; }
+  .comm__plot { grid-column: 1 / 3; grid-row: 2; margin-right: 3rem; /* room for the value labels, which sit past the plot's 80% edge */ }
+  .comm__row--head .comm__name, .comm__row--head .comm__n { display: none; }
+  .comm__row--axis .comm__name, .comm__row--axis .comm__n { display: none; }
+  .comm__row--head .comm__plot { height: 1.1rem; }
+}
 .comm-chart .chart__table { font-size: var(--step--1); table-layout: auto; }
 .comm-chart .chart__table th, .comm-chart .chart__table td { padding: 0.35rem 0.35rem; overflow-wrap: anywhere; }
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -586,6 +613,10 @@ th, td { font-weight: 500; }
 .schema__join { font-size: var(--step--1); color: var(--muted); text-align: center; margin: 0; max-width: none; }
 .bars--values .bars__row--value { grid-template-columns: minmax(6.5rem, 9rem) minmax(0, 1fr) 3.25rem; }
 .bars__val { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+  .bars__row--pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 0.25rem; }
+  .bars__row--pair > span:first-child { grid-column: 1 / 3; }
+}
 @media (min-width: 641px) {
   .schema__dims { grid-template-columns: 1fr 1fr; }
 }

@@ -474,3 +474,20 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 - Home cover: the featured images are 16:10 at desktop widths. Text on the photo is measured again at eight scroll positions per width. "See all projects" on desktop needed one more soft shadow layer to pass 4.5:1 (lowest value now 4.70).
 - Removed unused files: agent-card-900.jpg and gies-card-900.jpg.
 - Checked at 375px and 1280px on index, work, about and projects 5–7: no horizontal scroll, no text under 14px, each card image loads.
+
+### Round 18: chart presentation on the Dreaddit page and the other HTML charts (branch dreaddit-chart-v2)
+
+- Community stress-rate chart (work/project-2.html): the numbers are unchanged; they are taken from the accessible table, and the bar lengths, intervals and dashed line use the same values.
+  - Value labels (64.2%, 64.0%, 59.6%, 58.2%, 57.7%, 45.4%, 44.2%, 39.5%, 36.8%, 35.5%) sit just past each interval's right end.
+  - The 95% Wilson interval is drawn on the bar: a dark line with short end caps, centred on the bar's tip, with a light halo so it reads on both the bar and the page.
+  - The grey track is gone; bars sit on the page background.
+  - The dashed line has the label "overall 52.3%" above it.
+  - n is on the right in muted text. Accent colour is used for bars above 52.3%; muted grey for the rest. The axis (0, 20, 40, 60, 80%) has light vertical gridlines.
+  - The note is one line: "Lines show 95% Wilson intervals. Small communities (n < 100) have wide intervals."
+  - At 375px the name and n share the first line, and the plot takes the full width below, with a right margin for the labels. No horizontal scroll.
+- Other HTML charts:
+  - HGT baseline AUC (project 1): value labels added (0.756, 0.780, 0.852, 0.867, 0.886, the values shown in the chart), and the track removed.
+  - Dreaddit Model A vs B table chart: value labels added (74.3%, 76.5%, and so on, from the table on the same page). Each model's value sits in its own cell.
+  - Dreaddit "Model B flags" chart: labels "414 of 516" and "282 of 516", from the text. Track removed.
+  - Grain and streaming bar charts: track removed; their value labels were already present.
+- Checked at 375px and 1280px on projects 1, 2, 5 and 6: no horizontal scroll, no text under 14px, and no value label outside its figure.
