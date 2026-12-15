@@ -429,3 +429,11 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 - style.css: 1.5rem below the project meta block (Category, Year, Type, Role, Tools) on all project pages, so the team-project note no longer sits against a wrapped "Tools" row on the Dreaddit page. Measured gap on the Dreaddit page at 375px: 24px.
 - Layout re-checked on all pages at 375px and 1280px: no horizontal scroll, no text under 14px.
 - Merged PR #13 into main after review.
+
+### Round 14: streaming project cover from the deck's introduction slide (branch cover-streaming)
+
+- Page 2 of the ESL 510 deck is rendered at 1600px and 900px wide (JPEG, quality 90). It has no team members' names; checked in the PDF text.
+- Work-page card 6 uses the slide instead of the text card. The project page shows it at the top, using srcset.
+- Alt text: "Introduction slide: which factors decide young adults' choice of streaming platform: content, price, ease of use and recommendations".
+- The deck PDF is not in the repo.
+- Checked at 375px and 1280px on the work page and the project page: no horizontal scroll, no text under 14px. Both slide images load (checked in the browser).
