@@ -364,3 +364,27 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 - Screenshots at 375px and 1280px: no horizontal scroll, no text under 14px, the portrait has alt text, and the photo-series link resolves.
 - Metadata: re-read both exports; no EXIF, GPS or XMP.
 - Search: "Bosch" and "vehicle" appear only in the one bullet.
+
+### Round 11: full-site check and cleanup (branch final-cleanup)
+
+**Request:** Merge PR #4 (HGT limits and next steps); on this branch, replace the work-card placeholders for cards 1 to 3 with the home page's real images, update the work lead line, delete unused placeholder files, replace project slot 7 with the essay "Building this site with an AI agent", and grep the site for leftover placeholder text.
+
+**PR #4 (merged to main first)**
+- The HGT page has the PR #4 text: "Why it matters for brands", seven Limits items, and "What I would do next". No placeholder line remains. The one conflict was in AGENT_LOG.md; both sides were kept.
+
+**What I did**
+- work.html: cards 1 to 3 use the home page's images (wide, with the phone image on small screens) and the same alt text. Card 2 uses its taller phone version, so the chart is legible in a 4:3 card. Cards 1 and 3 show the whole image rather than a crop (object-fit: contain on this card style only).
+- work.html: lead line is "Analysis, research, photography and writing, from my MBA thesis to this semester's coursework."
+- Slot 7 is now the essay "Building this site with an AI agent" (Writing). It is text-only, with a text card on the work page. "my thesis" links to work/project-1.html and "AGENT_LOG.md" to the file on GitHub. The last sentence of the body, about the work card's image, is not in the essay, since it is a note on the site.
+- The "Making" filter is removed, because no project is in that category now. Writing now lists slots 7 and 8.
+- Next-project labels: project 6 now links to the essay title; project 7 links to "Why Gies".
+- Deleted: all nine placeholder SVGs and portrait-placeholder.svg. No page referenced them. AGENT_LOG.md history still mentions them.
+
+**Site-wide grep** for placeholder, Placeholder, todo, TBD and example.com:
+- HTML: nothing left.
+- style.css: a comment about "image placeholders" in the colour variables, a comment "no photo or placeholder" on the text-card rule, and two unused classes (.todo and .todo-figure). Those classes are left in place; they can be deleted.
+- AGENT_LOG.md: history only.
+
+**What I checked**
+- Screenshots of the work grid at 1280px; the Dreaddit card is readable.
+- At 375px and 1280px on work, HGT, project 6, project 7 and home: no horizontal scroll, no text under 14px, alt text on every image, and all local image and link references exist.

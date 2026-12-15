@@ -562,3 +562,6 @@ main { display: block; }
   .schema__dims { grid-template-columns: 1fr 1fr; }
 }
 code { font-family: inherit; font-size: 1em; }
+
+/* Work cards that show a whole chart or screenshot, not a crop */
+.card__media--fit img { width: 100%; height: 100%; object-fit: contain; }
