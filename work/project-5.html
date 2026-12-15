@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Code project — Hsuan-Yu Shih</title>
-  <meta name="description" content="One-line summary of what the program does.">
+  <title>Where does U.S. grain move? — Hsuan-Yu Shih</title>
+  <meta name="description" content="A star-schema database that joins four public datasets to see which states ship and export corn and wheat.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -27,43 +27,112 @@
     <article>
       <header class="page-intro wrap">
         <a class="back-link" href="../work.html">Back to all work</a>
-        <h1>Code project</h1>
-        <p class="lead">One-line summary of what the program does.</p>
+        <h1>Where does U.S. grain move?</h1>
+        <p class="lead">A star-schema database that joins four public datasets to see which states ship and export corn and wheat.</p>
         <dl class="project-meta">
           <div><dt>Category</dt><dd>Data</dd></div>
           <div><dt>Year</dt><dd>2026</dd></div>
-          <div><dt>Role</dt><dd>Placeholder role</dd></div>
-          <div><dt>Tools</dt><dd>Placeholder tools</dd></div>
+          <div><dt>Type</dt><dd>Team project, BADM 554 (Enterprise Database Management)</dd></div>
+          <div><dt>My role</dt><dd>Export data; integrating the four sources into one database</dd></div>
+          <div><dt>Tools</dt><dd>BigQuery</dd></div>
         </dl>
       </header>
 
       <div class="wrap">
-        <figure class="project-hero">
-          <div class="card__media"><img src="../assets/img/placeholder-5.svg" alt="Placeholder for the main project image" width="1200" height="900"></div>
-          <figcaption>Caption for the main image.</figcaption>
-        </figure>
-
         <div class="prose">
-          <h2>The problem</h2>
-          <p>Placeholder: what question or need started this project, and why it mattered. Two or three sentences a reader can follow without having taken the course.</p>
+          <h2>The question</h2>
+          <p>Do grain-producing states move corn and wheat differently from freight overall, and how much of that grain reaches export markets?</p>
 
-          <h2>What I did</h2>
-          <ul>
-            <li>Placeholder for a concrete contribution</li>
-            <li>Placeholder for a second contribution</li>
-            <li>Placeholder for a third contribution</li>
-          </ul>
+          <h2>Team and my role</h2>
+          <p>This was a four-person team project for BADM 554 (Enterprise Database Management). Each member brought one source: freight, rail tariffs, waterborne cargo and exports. My part was the export data.</p>
 
-          <h2>Process</h2>
-          <p>Placeholder: the steps taken, the choices made along the way, and what changed after testing or feedback.</p>
+          <h2>Data model</h2>
+          <p>We built a star schema: one fact table of state-year-commodity values, two dimension tables, and one small table kept apart from the state totals.</p>
 
-          <figure class="project-figure">
-            <div class="card__media"><img src="../assets/img/placeholder-6.svg" alt="Placeholder for a process image or chart" width="1200" height="900" loading="lazy"></div>
-            <figcaption>Caption explaining what this chart or image shows.</figcaption>
+          <figure class="schema-fig">
+            <figcaption>The four tables and their keys.</figcaption>
+            <div class="schema">
+              <div class="schema__dims">
+                <section class="tbl" aria-labelledby="t-state">
+                  <h3 id="t-state">dim_state</h3>
+                  <p class="tbl__meta">50 rows &middot; primary key <code>state_key</code></p>
+                </section>
+                <section class="tbl" aria-labelledby="t-commodity">
+                  <h3 id="t-commodity">dim_commodity</h3>
+                  <p class="tbl__meta">Corn and Wheat &middot; primary key <code>commodity_key</code></p>
+                </section>
+              </div>
+              <p class="schema__join" aria-hidden="true">&darr; <code>state_key</code> and <code>commodity_key</code> join the fact table to both dimensions &darr;</p>
+              <section class="tbl tbl--fact" aria-labelledby="t-fact">
+                <h3 id="t-fact">fact_state_year_commodity</h3>
+                <p class="tbl__meta">100 rows &middot; primary key <code>state_key</code>, <code>commodity_key</code>, <code>year</code></p>
+                <p class="tbl__meta">Foreign keys: <code>state_key</code> to dim_state; <code>commodity_key</code> to dim_commodity</p>
+              </section>
+              <section class="tbl tbl--aside" aria-labelledby="t-water">
+                <h3 id="t-water">fact_water_unassigned</h3>
+                <p class="tbl__meta">2 rows &middot; primary key <code>commodity_key</code>, <code>year</code></p>
+                <p class="tbl__meta">Kept out of the state totals.</p>
+              </section>
+            </div>
           </figure>
 
-          <h2>Outcome</h2>
-          <p>Placeholder: the result, what it shows, and a link to the live project, repository or full write-up.</p>
+          <h2>What we had to reconcile</h2>
+          <p>The sources wrote states three ways: full names, two-letter codes, and states derived from waterway names. One crosswalk maps all three to <code>dim_state</code>, and an unknown value stops the build.</p>
+          <p>Freight and exports have no commodity, so their value repeats on the Corn and Wheat rows. It is never added across those two rows.</p>
+
+          <h2>A check that failed, and the fix</h2>
+          <p>The rule was that the fact table must have 50 states &times; 2 commodities = 100 rows. A peer review found 104 rows, because Puerto Rico and DC had been counted as states. The build now sets DC and Puerto Rico aside and lists them, so nothing disappears silently: 52 states become 50, and 104 rows become 100.</p>
+          <p>The other checks:</p>
+          <ul>
+            <li>A second build matches the first, using a fingerprint of each table.</li>
+            <li>Each source&rsquo;s value count matches its rows in the fact table.</li>
+            <li>Missing values stay NULL. They are never turned into 0.</li>
+          </ul>
+
+          <h2>Results for 2022</h2>
+          <p>Corn and wheat shipped out through ports, in million metric tons. The top six states are below.</p>
+
+          <figure class="chart">
+            <figcaption>Corn and wheat shipped out through ports, 2022 (million metric tons)</figcaption>
+            <table class="chart__table">
+              <thead><tr><th scope="col">State</th><th scope="col">Million metric tons</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Louisiana (LA)</th><td>33.6</td></tr>
+                <tr><th scope="row">Washington (WA)</th><td>15.8</td></tr>
+                <tr><th scope="row">Illinois (IL)</th><td>10.8</td></tr>
+                <tr><th scope="row">Missouri (MO)</th><td>5.3</td></tr>
+                <tr><th scope="row">Texas (TX)</th><td>3.6</td></tr>
+                <tr><th scope="row">Oregon (OR)</th><td>2.0</td></tr>
+              </tbody>
+            </table>
+            <div class="bars bars--values" aria-hidden="true">
+              <div class="bars__row bars__row--value"><span>Louisiana (LA)</span><span class="bars__track"><span class="bars__bar bars__bar--b" style="width:96%"></span></span><span class="bars__val">33.6</span></div>
+              <div class="bars__row bars__row--value"><span>Washington (WA)</span><span class="bars__track"><span class="bars__bar bars__bar--b" style="width:45.1%"></span></span><span class="bars__val">15.8</span></div>
+              <div class="bars__row bars__row--value"><span>Illinois (IL)</span><span class="bars__track"><span class="bars__bar bars__bar--b" style="width:30.9%"></span></span><span class="bars__val">10.8</span></div>
+              <div class="bars__row bars__row--value"><span>Missouri (MO)</span><span class="bars__track"><span class="bars__bar bars__bar--b" style="width:15.1%"></span></span><span class="bars__val">5.3</span></div>
+              <div class="bars__row bars__row--value"><span>Texas (TX)</span><span class="bars__track"><span class="bars__bar bars__bar--b" style="width:10.3%"></span></span><span class="bars__val">3.6</span></div>
+              <div class="bars__row bars__row--value"><span>Oregon (OR)</span><span class="bars__track"><span class="bars__bar bars__bar--b" style="width:5.7%"></span></span><span class="bars__val">2.0</span></div>
+            </div>
+            <p class="chart__key">Scale: 0 to 35 million metric tons. These six states are part of the 80.4 million metric tons assigned to a state.</p>
+          </figure>
+
+          <p>Louisiana, Washington, Illinois and Missouri handle 81% of the 80.4 million metric tons assigned to a state. Louisiana alone handles 42%.</p>
+          <p>Louisiana, Texas and Oregon record 85% of the $23.1 billion in cereal exports, which is $19.7 billion.</p>
+
+          <h2>Takeaway</h2>
+          <p>Plan grain logistics around the Louisiana, Washington, Illinois and Missouri port corridors, and around the Louisiana, Texas and Oregon export gateways.</p>
+
+          <h2>How I used AI</h2>
+          <p>Claude and GitHub Copilot helped with integration, reconciliation and BigQuery cost analysis. We checked every suggestion, and we rejected fixes that would have made the export data commodity-specific.</p>
+
+          <h2>Sources</h2>
+          <ul class="sources">
+            <li>U.S. agricultural exports by customs district.</li>
+            <li>Waterborne cargo.</li>
+            <li>Commodity Flow Survey (CFS) freight modal share.</li>
+            <li>Rail grain tariffs.</li>
+            <li>BADM 554 team final deck.</li>
+          </ul>
         </div>
 
         <nav class="next-project" aria-label="Next project">

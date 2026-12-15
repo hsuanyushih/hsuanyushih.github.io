@@ -543,3 +543,22 @@ main { display: block; }
 /* Essay: comfortable reading width and serif headings are inherited from the site */
 .essay p { font-size: 1.05rem; line-height: 1.7; }
 .essay__source { margin-top: var(--space-l); font-size: var(--step--1); }
+
+/* BADM 554 project: data model diagram built from HTML boxes */
+.schema-fig { margin: var(--space-m) 0; }
+.schema-fig figcaption { font-weight: 500; margin-bottom: var(--space-s); }
+.schema { display: grid; gap: var(--space-s); }
+.schema__dims { display: grid; gap: var(--space-s); }
+.tbl { border: 1px solid var(--line); background: var(--surface); padding: var(--space-s); margin: 0; }
+.tbl h3 { font-family: var(--font-serif); font-weight: 500; font-size: var(--step-1); line-height: 1.2; margin: 0 0 0.25rem; }
+.tbl__meta { font-size: var(--step--1); color: var(--muted); margin: 0.25rem 0 0; max-width: none; }
+.tbl__meta code, .schema__join code, .prose code { font-size: 1em; background: var(--bg); padding: 0 0.2em; }
+.tbl--fact { border-color: var(--accent); }
+.tbl--aside { border-style: dashed; background: var(--bg); }
+.schema__join { font-size: var(--step--1); color: var(--muted); text-align: center; margin: 0; max-width: none; }
+.bars--values .bars__row--value { grid-template-columns: minmax(6.5rem, 9rem) minmax(0, 1fr) 3.25rem; }
+.bars__val { text-align: right; font-variant-numeric: tabular-nums; }
+@media (min-width: 641px) {
+  .schema__dims { grid-template-columns: 1fr 1fr; }
+}
+code { font-family: inherit; font-size: 1em; }
