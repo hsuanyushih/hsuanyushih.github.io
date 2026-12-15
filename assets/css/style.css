@@ -507,3 +507,16 @@ main { display: block; }
 @media (min-width: 641px) {
   .photo-series { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-l) var(--space-m); }
 }
+
+/* Text-only card image (no photo or placeholder) */
+.card__media--text {
+  display: flex; align-items: center; justify-content: center;
+  padding: var(--space-m);
+  background: var(--surface);
+  font-family: var(--font-serif); font-size: var(--step-2); color: var(--text);
+  text-align: center;
+}
+
+/* Essay: comfortable reading width and serif headings are inherited from the site */
+.essay p { font-size: 1.05rem; line-height: 1.7; }
+.essay__source { margin-top: var(--space-l); font-size: var(--step--1); }
