@@ -334,3 +334,18 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 **Still open**
 - "What I'm learning now" is still the paragraph. Ask if the four bullets should replace it.
 - The portrait is still the placeholder image, with alt text saying it is to be replaced.
+
+### Round 10: About page portrait and current semester (branch about-v2)
+
+**Request:** Keep "What I'm studying now" and add "This semester I'm working on:" with four bullets, keeping the Bosch item to one line. Use the owner's own portrait with the metadata stripped, at about 800px and 1600px, with the alt text "Portrait of Hsuan-Yu (Sabrina) Shih". Run the checks and merge PR #10.
+
+**What I did**
+- about.html: "What I'm studying now" is kept. The four bullets follow it under "This semester I'm working on:". The Bosch item is one line and is the only mention of that project on the site.
+- Portrait: exported at 800px and 1600px long edge (600 × 800 and 1200 × 1600), quality 82, no EXIF, GPS or XMP metadata, colour profile kept. The page uses srcset and the alt text you gave.
+- style.css: the photo frame is 3:4 instead of 4:5, so the whole portrait shows without cropping.
+- portrait-placeholder.svg is no longer used by the page. It is still in the repo.
+
+**What I checked**
+- Screenshots at 375px and 1280px: no horizontal scroll, no text under 14px, the portrait has alt text, and the photo-series link resolves.
+- Metadata: re-read both exports; no EXIF, GPS or XMP.
+- Search: "Bosch" and "vehicle" appear only in the one bullet.
