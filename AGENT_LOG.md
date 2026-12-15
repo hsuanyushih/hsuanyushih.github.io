@@ -554,3 +554,10 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 - Campus premium page (work/project-3.html): "Live site" and "Source" are now two paragraphs, each with a muted label, instead of one sentence.
 - Other project pages: no other page has this link pair in one sentence. Their "Source" mentions are a section heading and the site footer, so they are unchanged.
 - Checked at 375px and 1280px: the two lines are separate, the labels are muted (#6A6A64), no horizontal scroll, no text under 14px.
+
+### Round 26: project order and next-project loop (branch reorder-projects)
+
+- Work page: the "Held up to the place" card (Photography) moves to the end. Order is now: YouTube brand–creator collaboration recommendation, Detecting stress in Reddit posts, Campus premium, Where does U.S. grain move?, What drives the choice of streaming platform?, Building this site with an AI agent, Why Gies, Held up to the place. The filters still work.
+- Next-project links changed on three pages: work/project-3.html → project-5.html, work/project-4.html → project-1.html, work/project-8.html → project-4.html. The chain is now 1 → 2 → 3 → 5 → 6 → 7 → 8 → 4 → 1. Each label matches its target's title.
+- File names are unchanged, including work/project-4.html. The home page is unchanged.
+- Checks at 375px and 1280px: all eight next-project labels match their targets, the Photography filter shows only its card, "All" shows eight cards, no horizontal scroll, no text under 14px, no failed requests. Images in the grid are lazy-loaded and all load on scroll.
