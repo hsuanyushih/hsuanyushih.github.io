@@ -242,3 +242,21 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
 **Still open**
 - The Design filter is removed, since no project is in that category now. Re-add it if a design project comes back.
 - The intro sentence is a draft in the owner's voice and should be checked.
+
+### Round 6: Dreaddit page, my community analysis (branch dreaddit-v2)
+
+**Request:** Add my own community analysis to the Dreaddit page, with a chart and table, a line under My role about organising the analysis package and the Python check, and a line about AI use.
+
+**What I did**
+- work/project-2.html: new section under Findings, "My part: which communities post the most stress". It has a table (community, stressed, n, share, 95% interval) and a horizontal bar chart. Bars for communities above the overall 52.3% are accent-coloured; the rest are grey. Each row has a thin 95% Wilson interval line, a dashed line at 52.3%, and n on the right. Followed by the two takeaway paragraphs (concentration, and caution on small communities and text vs. people).
+- My role: added the analysis-package and Python-check line, and the AI-use line, as written.
+- The chart is generated from the counts you supplied. The table is the accessible version; the chart is hidden from screen readers.
+- style.css: chart and table styles for this section. The table scrolls horizontally on phones.
+
+**What I checked**
+- Recomputed shares and the overall rate (1,857 of 3,553 = 52.3%) from the counts: they match. Recomputed Wilson intervals match your table to 0.1 points, except almost homeless lower bound, which recomputes to 49.7% against 49.8% in your table. The page shows 49.8%, as supplied.
+- Screenshots at 375px and 1280px: no horizontal page scroll (the table scrolls within its own box on phones), no text under 14px, alt text on every image (none added), internal links resolve.
+- No teammates' names, dataset files or team notebooks were added.
+
+**Still open**
+- The almost homeless lower bound (49.7 vs 49.8) should be confirmed against the source.

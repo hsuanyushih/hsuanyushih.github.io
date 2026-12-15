@@ -56,6 +56,8 @@
             <li><strong>Business case.</strong> I wrote the case for why a model like this should support human review rather than replace it.</li>
           </ul>
           <p>The classifier and the modelling were the team&rsquo;s work.</p>
+          <p>I also organised the team&rsquo;s analysis package and an independent Python check that recomputes the deck&rsquo;s numbers; all 44 checks pass.</p>
+          <p>I used Claude to help write the Wolfram code for the community shares and to integrate the team&rsquo;s work; I ran the code myself and checked every number against the data.</p>
 
           <h2>Approach</h2>
           <p>First we compared the language of stressed and non-stressed segments in four communities: anxiety, domestic violence, PTSD and relationships. Then we trained two logistic regression models on the training set:</p>
@@ -113,6 +115,131 @@
           </figure>
 
           <p>Model A is less accurate, but it is still useful for explaining which language features go with stress.</p>
+
+          <h3>My part: which communities post the most stress</h3>
+          <p>I compared the share of stress-labelled segments across the 10 communities, using all 3,553 segments. Overall, 1,857 segments (52.3%) are labelled stressed.</p>
+
+          <figure class="chart comm-chart">
+            <figcaption>Share of segments labelled stressed, by community, with 95% intervals</figcaption>
+            <div class="table-scroll">
+            <table class="chart__table">
+              <thead><tr><th scope="col">Community</th><th scope="col">Stressed</th><th scope="col">Segments (n)</th><th scope="col">Share</th><th scope="col">95% interval</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">domestic violence</th><td>249</td><td>388</td><td>64.2%</td><td>59.3–68.8%</td></tr>
+                <tr><th scope="row">anxiety</th><td>416</td><td>650</td><td>64.0%</td><td>60.2–67.6%</td></tr>
+                <tr><th scope="row">almost homeless</th><td>59</td><td>99</td><td>59.6%</td><td>49.8–68.7%</td></tr>
+                <tr><th scope="row">PTSD</th><td>414</td><td>711</td><td>58.2%</td><td>54.6–61.8%</td></tr>
+                <tr><th scope="row">stress</th><td>45</td><td>78</td><td>57.7%</td><td>46.6–68.0%</td></tr>
+                <tr><th scope="row">survivors of abuse</th><td>143</td><td>315</td><td>45.4%</td><td>40.0–50.9%</td></tr>
+                <tr><th scope="row">relationships</th><td>307</td><td>694</td><td>44.2%</td><td>40.6–48.0%</td></tr>
+                <tr><th scope="row">food pantry</th><td>17</td><td>43</td><td>39.5%</td><td>26.4–54.4%</td></tr>
+                <tr><th scope="row">homeless</th><td>81</td><td>220</td><td>36.8%</td><td>30.7–43.4%</td></tr>
+                <tr><th scope="row">assistance</th><td>126</td><td>355</td><td>35.5%</td><td>30.7–40.6%</td></tr>
+              </tbody>
+            </table>
+            </div>
+            <div class="comm" aria-hidden="true">
+              <div class="comm__row">
+                <span class="comm__name">domestic violence</span>
+                <span class="comm__plot">
+                  <span class="comm__track"><span class="comm__bar comm__bar--hi" style="width:80.25%"></span></span>
+                  <span class="comm__ci"><span class="comm__ci-line" style="left:74.12%;width:11.88%"></span></span>
+                  <span class="comm__ref" style="left:65.38%"></span>
+                </span>
+                <span class="comm__n">n&nbsp;=&nbsp;388</span>
+              </div>
+              <div class="comm__row">
+                <span class="comm__name">anxiety</span>
+                <span class="comm__plot">
+                  <span class="comm__track"><span class="comm__bar comm__bar--hi" style="width:80.00%"></span></span>
+                  <span class="comm__ci"><span class="comm__ci-line" style="left:75.25%;width:9.25%"></span></span>
+                  <span class="comm__ref" style="left:65.38%"></span>
+                </span>
+                <span class="comm__n">n&nbsp;=&nbsp;650</span>
+              </div>
+              <div class="comm__row">
+                <span class="comm__name">almost homeless</span>
+                <span class="comm__plot">
+                  <span class="comm__track"><span class="comm__bar comm__bar--hi" style="width:74.50%"></span></span>
+                  <span class="comm__ci"><span class="comm__ci-line" style="left:62.25%;width:23.63%"></span></span>
+                  <span class="comm__ref" style="left:65.38%"></span>
+                </span>
+                <span class="comm__n">n&nbsp;=&nbsp;99</span>
+              </div>
+              <div class="comm__row">
+                <span class="comm__name">PTSD</span>
+                <span class="comm__plot">
+                  <span class="comm__track"><span class="comm__bar comm__bar--hi" style="width:72.75%"></span></span>
+                  <span class="comm__ci"><span class="comm__ci-line" style="left:68.25%;width:9.00%"></span></span>
+                  <span class="comm__ref" style="left:65.38%"></span>
+                </span>
+                <span class="comm__n">n&nbsp;=&nbsp;711</span>
+              </div>
+              <div class="comm__row">
+                <span class="comm__name">stress</span>
+                <span class="comm__plot">
+                  <span class="comm__track"><span class="comm__bar comm__bar--hi" style="width:72.12%"></span></span>
+                  <span class="comm__ci"><span class="comm__ci-line" style="left:58.25%;width:26.75%"></span></span>
+                  <span class="comm__ref" style="left:65.38%"></span>
+                </span>
+                <span class="comm__n">n&nbsp;=&nbsp;78</span>
+              </div>
+              <div class="comm__row">
+                <span class="comm__name">survivors of abuse</span>
+                <span class="comm__plot">
+                  <span class="comm__track"><span class="comm__bar comm__bar--lo" style="width:56.75%"></span></span>
+                  <span class="comm__ci"><span class="comm__ci-line" style="left:50.00%;width:13.62%"></span></span>
+                  <span class="comm__ref" style="left:65.38%"></span>
+                </span>
+                <span class="comm__n">n&nbsp;=&nbsp;315</span>
+              </div>
+              <div class="comm__row">
+                <span class="comm__name">relationships</span>
+                <span class="comm__plot">
+                  <span class="comm__track"><span class="comm__bar comm__bar--lo" style="width:55.25%"></span></span>
+                  <span class="comm__ci"><span class="comm__ci-line" style="left:50.75%;width:9.25%"></span></span>
+                  <span class="comm__ref" style="left:65.38%"></span>
+                </span>
+                <span class="comm__n">n&nbsp;=&nbsp;694</span>
+              </div>
+              <div class="comm__row">
+                <span class="comm__name">food pantry</span>
+                <span class="comm__plot">
+                  <span class="comm__track"><span class="comm__bar comm__bar--lo" style="width:49.38%"></span></span>
+                  <span class="comm__ci"><span class="comm__ci-line" style="left:33.00%;width:35.00%"></span></span>
+                  <span class="comm__ref" style="left:65.38%"></span>
+                </span>
+                <span class="comm__n">n&nbsp;=&nbsp;43</span>
+              </div>
+              <div class="comm__row">
+                <span class="comm__name">homeless</span>
+                <span class="comm__plot">
+                  <span class="comm__track"><span class="comm__bar comm__bar--lo" style="width:46.00%"></span></span>
+                  <span class="comm__ci"><span class="comm__ci-line" style="left:38.38%;width:15.88%"></span></span>
+                  <span class="comm__ref" style="left:65.38%"></span>
+                </span>
+                <span class="comm__n">n&nbsp;=&nbsp;220</span>
+              </div>
+              <div class="comm__row">
+                <span class="comm__name">assistance</span>
+                <span class="comm__plot">
+                  <span class="comm__track"><span class="comm__bar comm__bar--lo" style="width:44.38%"></span></span>
+                  <span class="comm__ci"><span class="comm__ci-line" style="left:38.38%;width:12.38%"></span></span>
+                  <span class="comm__ref" style="left:65.38%"></span>
+                </span>
+                <span class="comm__n">n&nbsp;=&nbsp;355</span>
+              </div>
+              <div class="comm__row comm__row--axis">
+                <span class="comm__name"></span>
+                <span class="comm__plot comm__axis"><span style="left:0">0%</span><span style="left:50.00%">40%</span><span style="left:100.00%">80%</span></span>
+                <span class="comm__n"></span>
+              </div>
+            </div>
+            <p class="chart__key">Accent bars are above the overall 52.3%; grey bars are at or below it. The thin line under each bar is the 95% Wilson interval. The dashed line marks 52.3%. n is the number of segments.</p>
+          </figure>
+
+          <p>Stress-labelled text is concentrated in a few communities: domestic violence and anxiety are about 64%, versus 35&ndash;40% in assistance, homeless and food pantry. So review effort should not be spread evenly.</p>
+          <p>Small communities have wide intervals (stress, n&nbsp;=&nbsp;78; food pantry, n&nbsp;=&nbsp;43), so read them with caution. Labels describe text, not people.</p>
 
           <h2>Business takeaway</h2>
           <p>Reviewing every post by hand does not scale. The model&rsquo;s value is in deciding which posts a person should look at first. A person still makes the final call.</p>
