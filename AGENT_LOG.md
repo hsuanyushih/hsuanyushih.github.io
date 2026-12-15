@@ -491,3 +491,12 @@ Result: no horizontal scrolling at 320, 375 or 1280px; no text under 14px; nav s
   - Dreaddit "Model B flags" chart: labels "414 of 516" and "282 of 516", from the text. Track removed.
   - Grain and streaming bar charts: track removed; their value labels were already present.
 - Checked at 375px and 1280px on projects 1, 2, 5 and 6: no horizontal scroll, no text under 14px, and no value label outside its figure.
+
+### Round 19: project meta in a right-hand sidebar on desktop (branch meta-sidebar)
+
+- All eight project pages (including the two essays and the photo page) now have the same layout rule. At 960px and wider, the page is two columns inside the page width: the body (back link, title, lead, team note, figures, prose and Next project) on the left, and a 230px sidebar on the right with the meta (Category, Year, Type, Role, Tools) stacked vertically.
+- The sidebar has a thin left border in var(--line), starts level with the title, and is sticky (top 2rem). It sticks while reading and stops at the end of the article.
+- Rule for images: everything, including the main top image, stays in the left column. No image or chart runs under the sidebar. This applies to every project page.
+- Below 960px nothing changes: the meta sits under the lead, as before.
+- Markup: each page's header and body share one wrapper (`project-layout`); the meta list has the class `project-side`. The About and Work pages are not changed.
+- Checked at 375px, 960px, 1280px and 1600px on all eight pages: no horizontal scroll, no text under 14px, no overlap between the sidebar and the body, and the sidebar top matches the title top (0px difference). The sidebar sticks at 32px when scrolled (checked at 1280px).
